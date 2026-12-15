@@ -109,7 +109,6 @@ button{font-family:inherit;cursor:pointer}
 .prog{flex:1;height:16px;background:var(--line);border-radius:99px;overflow:hidden}
 .prog>i{display:block;height:100%;background:var(--c,var(--teal));border-radius:99px;transition:width .4s cubic-bezier(.3,1.4,.5,1);position:relative}
 .prog>i:after{content:"";position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:9px;background:rgba(255,255,255,.35)}
-.hearts{display:flex;align-items:center;gap:4px;font-weight:900;color:var(--coral);font-size:17px}
 .combo{font-size:13px;font-weight:900;color:var(--amber-d);min-width:0}
 .lbody{flex:1;padding:16px 0 170px}
 .kicker{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;color:var(--c,var(--teal));margin-bottom:8px}
@@ -736,7 +735,7 @@ let L=null;
 function testPlan(from,to){
   const ls=LESSONS.slice(from,to+1), n=ls.length;
   const per = n===1 ? 6 : (n<=3 ? 3 : 2);
-  return {ls, n, per, total:per*n, hearts: n===1?2:3};
+  return {ls, n, per, total:per*n, allowed: n===1?1:2};
 }
 function startTest(from,to){
   const t=testPlan(from,to);
@@ -744,8 +743,8 @@ function startTest(from,to){
   const single=t.n===1, target=LESSONS[from];
   const lesson={id:"test",title:single?"Test out: "+target.title:"Jump to station "+(to+2),
     theme:single?target.theme:`Stations ${from+1}–${to+1}`,icon:"🎫",c:"#C47E1A",cd:"#94600F",cards:[],qs};
-  L={lesson,idx:from,practice:false,test:{from,to,allowed:t.hearts-1},phase:"quiz",card:0,queue:qs.map((_,i)=>i),done:0,total:qs.length,
-     hearts:t.hearts,combo:0,bestCombo:0,xp:0,firstTry:0,seen:new Set(),view:null,checked:false,start:Date.now()};
+  L={lesson,idx:from,practice:false,test:{from,to,allowed:t.allowed,pass:qs.length-t.allowed},phase:"quiz",card:0,queue:qs.map((_,i)=>i),done:0,total:qs.length,
+     combo:0,bestCombo:0,xp:0,firstTry:0,seen:new Set(),view:null,checked:false,start:Date.now()};
   renderLesson(); startKeys();
 }
 function jumpSheet(target){ // target = index of the locked station the person tapped
@@ -756,7 +755,7 @@ function jumpSheet(target){ // target = index of the locked station the person t
     <div class="sheet-ic">⏩</div>
     <h2>Jump to station ${target+1}?</h2>
     <p>Already know your stuff? Pass a quick test on <b>${names}</b> and skip straight to <b>${esc(l.title)}</b>.</p>
-    <div class="sheet-facts"><span>📝 ${t.total} questions</span><span>❤️ ${t.hearts-1} mistake${t.hearts-1>1?"s":""} allowed</span></div>
+    <div class="sheet-facts"><span>📝 ${t.total} questions</span><span>🎯 Pass mark ${t.total-t.allowed} of ${t.total}</span></div>
     <div style="display:grid;gap:10px"><button class="btn amber block" data-act="jump-go" data-from="${from}" data-to="${to}">Start the test</button>
     <button class="btn ghost block" data-act="sheet-close">Not now</button></div></div>`;
   app.appendChild(sheet); sfx.tap();
@@ -796,7 +795,7 @@ function renderTestFail(){
   app.innerHTML=`<div class="result" style="${cssC(l)}">
     <div style="font-size:72px">🚧</div>
     <h1>Not this time</h1>
-    <p class="sub">You got ${L.firstTry} of ${L.seen.size} right before the mistakes ran out. The full station will get you there, and the briefing cards make it quick.</p>
+    <p class="sub">You'd got ${L.firstTry} right when the pass mark of ${L.test.pass} of ${L.total} went out of reach. The full station will get you there, and the briefing cards make it quick.</p>
     <div style="display:grid;gap:12px"><button class="btn block" data-act="open" data-i="${from}">Start station ${from+1}: ${esc(l.title)}</button>
     <button class="btn ghost block" data-act="home">Back to the map</button></div></div>`;
 }
@@ -807,7 +806,7 @@ function startLesson(idx, practice=false){
     lesson={id:"practice",title:"Practice run",theme:"Mixed review",icon:"⚡",c:"#C47E1A",cd:"#94600F",cards:[],qs:shuffle(pool).slice(0,8)};
   } else lesson=LESSONS[idx];
   L={lesson,idx,practice,phase:practice?"quiz":"intro",card:0,queue:lesson.qs.map((_,i)=>i),done:0,total:lesson.qs.length,
-     hearts:practice?Infinity:5,combo:0,bestCombo:0,xp:0,firstTry:0,seen:new Set(),view:null,checked:false,start:Date.now()};
+     combo:0,bestCombo:0,xp:0,firstTry:0,seen:new Set(),view:null,checked:false,start:Date.now()};
   renderLesson(); startKeys();
 }
 function lessonHead(){
@@ -816,7 +815,6 @@ function lessonHead(){
     <button class="x" data-act="quit" aria-label="Leave lesson">✕</button>
     <div class="prog"><i style="width:${pct}%"></i></div>
     ${L.combo>=3?`<div class="combo">🔥×${L.combo}</div>`:""}
-    ${L.practice?"":`<div class="hearts" aria-label="${L.hearts} hearts left">❤️ ${L.hearts}</div>`}
   </div>`;
 }
 function renderLesson(){
@@ -828,7 +826,7 @@ function renderLesson(){
       <h1>${esc(l.title)}</h1><p>${esc(l.blurb)}</p>
       <ul>${l.goals.map(g=>`<li>🎯 ${esc(g)}</li>`).join("")}</ul>${(S.lessons[l.id]||{}).done?"":`<p class="testhint">Know this already? <b>Test out</b> with 6 quick questions and skip ahead.</p>`}</div>`;
     const known=(S.lessons[l.id]||{}).done;
-    foot=`<div class="foot"><div class="foot-in"><div class="spacer" style="flex:1;font-size:14px;color:var(--muted)">${l.cards.length} briefing cards · ${l.qs.length} challenges · ❤️ 5 hearts</div>${known?"":`<button class="btn ghost" data-act="testout" data-i="${L.idx}">⏩ Test out</button>`}<button class="btn" data-act="next">Let's go</button></div></div>`;
+    foot=`<div class="foot"><div class="foot-in"><div class="spacer" style="flex:1;font-size:14px;color:var(--muted)">${l.cards.length} briefing cards · ${l.qs.length} challenges</div>${known?"":`<button class="btn ghost" data-act="testout" data-i="${L.idx}">⏩ Test out</button>`}<button class="btn" data-act="next">Let's go</button></div></div>`;
   } else if(L.phase==="cards"){
     const c=l.cards[L.card];
     body=`<div class="kicker">Station briefing ${L.card+1}/${l.cards.length}</div>
@@ -851,7 +849,7 @@ function buildView(q){
   L.view=v; L.checked=false; L.result=null;
 }
 function renderQuestion(q){
-  const v=L.view, kick = L.test?`Test out · ${esc(q._from||"")} · ${L.hearts-1} mistake${L.hearts-1===1?"":"s"} left`:L.practice?`Practice · ${esc(q._from||"")}`:({mc:"Choose the right answer",blank:"Fill the gap",tf:"True or false?",order:"Put in order",match:"Tap the pairs"}[q.t]);
+  const v=L.view, kick = L.test?`Test out · ${esc(q._from||"")} · pass mark ${L.test.pass} of ${L.total}`:L.practice?`Practice · ${esc(q._from||"")}`:({mc:"Choose the right answer",blank:"Fill the gap",tf:"True or false?",order:"Put in order",match:"Tap the pairs"}[q.t]);
   let h=`<div class="kicker">${kick}</div>`;
   if(q.t==="mc"){
     h+=`<h2 class="qtext">${esc(q.q)}</h2><div class="opts ${v.opts.every(o=>o.t.length<34)?"two":""}">`+
@@ -908,14 +906,14 @@ function settle(ok, q){
     if(first) L.firstTry++;
     let g = L.practice?5:10; if(L.combo>=3) g+=5; L.lastGain=g; L.xp+=g; sfx.ok();
   } else {
-    L.combo=0; if(!L.practice) L.hearts--; if(!L.test) L.queue.push(qi); sfx.no();
+    L.combo=0; if(!L.test) L.queue.push(qi); sfx.no();
     if(q.t==="match"){ /* match mistakes: question re-queued but heart already deducted only once */ }
   }
   renderLesson();
 }
 function next(){
   L.queue.shift(); L.view=null; L.checked=false;
-  if(!L.practice && L.hearts<=0) return L.test?renderTestFail():renderFail();
+  if(L.test && (L.seen.size-L.firstTry)>L.test.allowed) return renderTestFail();
   if(L.queue.length===0) return finishLesson();
   renderLesson();
 }
@@ -926,7 +924,7 @@ function finishLesson(){
   const acc=Math.round(L.firstTry/L.total*100);
   let stars=0, bonus=0;
   if(!L.practice){
-    stars = L.hearts>=5?3:L.hearts>=3?2:1;
+    const miss=L.total-L.firstTry; stars = miss<=1?3:miss<=3?2:1;
     bonus = 20+stars*5;
     const prev=S.lessons[l.id]||{};
     S.lessons[l.id]={done:true,stars:Math.max(prev.stars||0,stars),best:Math.max(prev.best||0,acc)};
@@ -952,16 +950,6 @@ function finishLesson(){
       ${L.practice?`<button class="btn ghost block" data-act="practice">Another practice run</button>`:`<button class="btn ghost block" data-act="replay" data-i="${L.idx}">Replay for 3 stars</button>`}
     </div></div>`;
   window.scrollTo(0,0);
-}
-function renderFail(){
-  stopKeys(); save();
-  const l=L.lesson;
-  app.innerHTML=`<div class="result" style="${cssC(l)}">
-    <div style="font-size:72px">🛑</div>
-    <h1>Out of hearts</h1>
-    <p class="sub">The train's back at the depot. A quick refuel and you'll clear <b>${esc(l.title)}</b> next time. Tip: reread the briefing cards first.</p>
-    <div style="display:grid;gap:12px"><button class="btn coral block" data-act="replay" data-i="${L.idx}">Try again</button><button class="btn ghost block" data-act="home">Back to the map</button></div>
-  </div>`;
 }
 
 /* =========================================================
