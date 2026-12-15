@@ -231,8 +231,16 @@ button{font-family:inherit;cursor:pointer}
 .sheet-facts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}
 .sheet-facts span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:900;font-size:14px}
 .testhint{margin:16px auto 0!important;font-size:14.5px!important;color:var(--amber-d)!important}
+.syhead{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;padding:0;margin:0 0 12px;text-align:left;font-size:17px;font-weight:900;color:var(--ink)}
+.syhead>span:first-child{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.syhead .chev{flex:none;width:32px;height:32px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--muted);transition:transform .2s}
+.syhead:hover .chev{background:#f5efe4}
+.sycard.min .syhead{margin:0}
+.sycard.min .chev{transform:rotate(-90deg)}
+.symini{font-size:12px;font-weight:900;color:var(--teal-d);background:#E6F4F3;border-radius:8px;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:14px;font-weight:900;z-index:70;animation:slideup .25s}
+@media(max-width:420px){.brand>div{display:none}}
 @media(max-width:480px){.brand{font-size:17px}.brand small{display:none}.pill{padding:6px 9px;font-size:14px}.topbar-in{gap:8px}}
 @media print{
   body{background:#fff}
@@ -559,13 +567,16 @@ function syncStop(del, quiet){
 function agoText(t){ if(!t) return ""; const s=Math.round((Date.now()-t)/1000); if(s<45) return "just now"; const m=Math.round(s/60); if(m<60) return m+" min ago"; const h=Math.round(m/60); if(h<24) return h+" h ago"; return Math.round(h/24)+" d ago"; }
 function syncCard(){
   const err = SY.err ? `<p class="syerr">${esc(SY.err)}</p>` : "";
-  if(!SY.code) return `<div class="card" id="synccard"><h3>📱 Sync your devices</h3>
+  const min = LS.get(P+"sync_min")==="1";
+  const head = (title,extra="") => `<button class="syhead" data-act="sync-min" aria-expanded="${!min}" aria-controls="sybody"><span>📱 ${title}</span>${extra}<span class="chev" aria-hidden="true">▾</span></button>`;
+  if(min) return `<div class="card sycard min" id="synccard">${head(SY.code?"Devices linked":"Sync your devices", SY.code?`<span class="symini">✓ ${SY.at?esc(agoText(SY.at)):"on"}</span>`:"")}${err}</div>`;
+  if(!SY.code) return `<div class="card sycard" id="synccard">${head("Sync your devices")}
     <p class="symuted">Start on your laptop, carry on on your phone. Link them with a code, no account needed.</p>
     <button class="btn block" data-act="sync-start">Start sync</button>
     <div class="syor"><span>or join with a code</span></div>
     <div class="syjoin"><input id="syJoin" placeholder="WORD-WORD-WORD-00" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Sync code from your other device"><button class="btn ghost" data-act="sync-join">Join</button></div>${err}</div>`;
   const link = location.protocol.startsWith("http") ? location.origin+location.pathname+"?join="+encodeURIComponent(SY.code) : "";
-  return `<div class="card" id="synccard"><h3>📱 Devices linked</h3>
+  return `<div class="card sycard" id="synccard">${head("Devices linked")}
     <div class="sycode">${esc(SY.code)}</div>
     <p class="symuted">${link?"Scan with your other device's camera, or type the code there under <b>Sync your devices</b>.":"On your other device, type this code under <b>Sync your devices</b>."}</p>
     ${link?`<div class="syqr" id="syqr" data-link="${esc(link)}"></div>`:""}
@@ -995,7 +1006,8 @@ app.addEventListener("click",e=>{
   if(a==="print"){window.print();return;}
   if(a==="savename"){S.name=($("#nm").value||"").trim();save();renderCert();toast("Name saved");return;}
   if(a==="reset"){ if(confirmBox("Reset all progress, XP and stamps on this device?"+(SY.code?" Sync will be switched off here so the progress doesn't come straight back.":""))){resetAll();renderHome();toast("Progress reset");} return;}
-  if(a==="syncpanel"){ const c=document.getElementById("synccard"); if(c){ c.scrollIntoView({behavior:"smooth",block:"center"}); c.classList.add("flash"); setTimeout(()=>c.classList.remove("flash"),1200);} return;}
+  if(a==="syncpanel"){ if(LS.get(P+"sync_min")==="1"){ LS.set(P+"sync_min","0"); renderHome(true); } const c=document.getElementById("synccard"); if(c){ c.scrollIntoView({behavior:"smooth",block:"center"}); c.classList.add("flash"); setTimeout(()=>c.classList.remove("flash"),1200);} return;}
+  if(a==="sync-min"){ LS.set(P+"sync_min", LS.get(P+"sync_min")==="1"?"0":"1"); sfx.tap(); renderHome(true); return;}
   if(a==="sync-start"){ syncStart(); return;}
   if(a==="sync-join"){ syncJoin(($("#syJoin")||{}).value); return;}
   if(a==="sync-copy"){ try{navigator.clipboard.writeText(SY.code);toast("Code copied");}catch(e){toast(SY.code);} return;}
