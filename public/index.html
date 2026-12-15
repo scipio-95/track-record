@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track Record · Learn Etihad Rail</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<meta name="theme-color" content="#FBF6EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Track Record">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+@font-face{font-family:"Nunito";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/nunito-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:900;font-display:swap;src:url(/fonts/nunito-latin-900-normal.woff2) format("woff2")}
+:root{
+  --bg:#FBF6EE; --panel:#FFFFFF; --ink:#1C2A39; --muted:#6B7686; --line:#E9E1D4; --line2:#D9CFBF;
+  --teal:#0E8C8A; --teal-d:#0A6866; --amber:#F2A33A; --amber-d:#C47E1A;
+  --coral:#E5533D; --coral-d:#B33B28; --green:#3BB26B; --green-d:#2A8A51;
+  --navy:#14324A; --locked:#DDD6CA; --locked-d:#C3BAAB;
+  --radius:18px;
+  --font:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-weight:700;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+#app{min-height:100%}
+.brand{white-space:nowrap}
+.hidden{display:none!important}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.3px}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.spacer{flex:1}
+.pill{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:900;font-size:15px}
+.pill .ic{font-size:17px}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:18px;display:grid;place-items:center}
+.iconbtn:hover{background:#f5efe4}
+
+/* ---------- Home ---------- */
+.home{max-width:1120px;margin:0 auto;padding:18px;display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:960px){.home{grid-template-columns:1fr 360px;align-items:start;padding:28px 18px}}
+.hero{background:var(--navy);color:#fff;border-radius:24px;padding:22px 22px 20px;position:relative;overflow:hidden}
+.hero h1{margin:0 0 6px;font-size:26px;font-weight:900;letter-spacing:-.4px;line-height:1.15}
+.hero p{margin:0;color:#BFD1E0;font-weight:700;font-size:15px;max-width:440px}
+.hero .bar{margin-top:16px;height:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.hero .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#FFD27A);border-radius:99px;transition:width .6s}
+.hero .meta{margin-top:8px;font-size:13px;color:#BFD1E0;font-weight:800}
+.hero .dunes{position:absolute;right:-30px;bottom:-12px;opacity:.9;pointer-events:none}
+
+.mapwrap{position:relative;margin:6px auto 0;width:100%;max-width:340px}
+.mapsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;transform:translate(-50%,-38px);display:flex;flex-direction:column;align-items:center;gap:6px;width:170px}
+.stn{width:76px;height:76px;border-radius:50%;border:none;font-size:30px;display:grid;place-items:center;color:#fff;position:relative;transition:transform .15s}
+.stn:active{transform:translateY(4px)}
+.stn.done{background:var(--c);box-shadow:0 7px 0 var(--cd)}
+.stn.current{background:var(--c);box-shadow:0 7px 0 var(--cd);animation:pulse 2s infinite}
+.stn.locked{background:var(--locked);box-shadow:0 7px 0 var(--locked-d);color:#8e8576;cursor:not-allowed}
+@keyframes pulse{0%,100%{outline:0 solid rgba(14,140,138,.0)}50%{outline:8px solid rgba(242,163,58,.25)}}
+.stn .ring{position:absolute;inset:-9px;border-radius:50%;border:4px solid var(--c);opacity:.35}
+.lbl{background:#fff;border:2px solid var(--line);border-radius:12px;padding:5px 10px;font-size:13px;font-weight:900;text-align:center;line-height:1.2;box-shadow:0 3px 0 var(--line)}
+.lbl small{display:block;color:var(--muted);font-weight:800;font-size:11px}
+.stars{display:flex;gap:2px;font-size:14px;line-height:1}
+.stars .off{filter:grayscale(1);opacity:.35}
+.bubble{position:absolute;top:-44px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:900;font-size:13px;color:var(--teal);white-space:nowrap;animation:bob 1.6s ease-in-out infinite;box-shadow:0 3px 0 var(--line)}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:#fff;border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.mascot{position:absolute;transform:translate(-50%,-50%);animation:bob 2.2s ease-in-out infinite;pointer-events:none}
+.terminus{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:12px;font-weight:900;color:var(--muted)}
+
+.side{display:flex;flex-direction:column;gap:16px}
+@media(min-width:960px){.side{position:sticky;top:84px}}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 12px;font-size:17px;font-weight:900}
+.wallet{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stamp{aspect-ratio:1;border-radius:14px;border:2px dashed var(--line2);display:grid;place-items:center;font-size:24px;position:relative;color:#bbb}
+.stamp.got{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);color:inherit;transform:rotate(-6deg)}
+.stamp.got:after{content:attr(data-n);position:absolute;bottom:3px;right:6px;font-size:10px;font-weight:900;color:var(--cd)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:22px;font-weight:900}
+.stat span{font-size:12px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.dyk{background:#FFF6E6;border-color:#F4DDB3}
+.dyk p{margin:0;font-weight:700;line-height:1.45;color:#5b4a2c}
+.linkbtn{background:none;border:none;color:var(--muted);font-weight:800;font-size:13px;text-decoration:underline;padding:0}
+
+/* ---------- Buttons ---------- */
+.btn{border:none;border-radius:16px;padding:14px 22px;font-size:16px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:var(--teal);box-shadow:0 5px 0 var(--teal-d);transition:transform .08s,box-shadow .08s,filter .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--teal-d)}
+.btn:hover{filter:brightness(1.05)}
+.btn.amber{background:var(--amber);box-shadow:0 5px 0 var(--amber-d)}
+.btn.green{background:var(--green);box-shadow:0 5px 0 var(--green-d)}
+.btn.coral{background:var(--coral);box-shadow:0 5px 0 var(--coral-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn[disabled]{background:var(--locked);box-shadow:0 5px 0 var(--locked-d);color:#9a9180;cursor:not-allowed;filter:none}
+.btn.block{width:100%}
+
+/* ---------- Lesson ---------- */
+.lesson{max-width:760px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 18px}
+.lhead{display:flex;align-items:center;gap:14px;padding:16px 0 10px;position:sticky;top:0;background:var(--bg);z-index:5}
+.x{background:none;border:none;font-size:26px;color:var(--muted);padding:4px 6px;line-height:1}
+.prog{flex:1;height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--c,var(--teal));border-radius:99px;transition:width .4s cubic-bezier(.3,1.4,.5,1);position:relative}
+.prog>i:after{content:"";position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:9px;background:rgba(255,255,255,.35)}
+.hearts{display:flex;align-items:center;gap:4px;font-weight:900;color:var(--coral);font-size:17px}
+.combo{font-size:13px;font-weight:900;color:var(--amber-d);min-width:0}
+.lbody{flex:1;padding:16px 0 170px}
+.kicker{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;color:var(--c,var(--teal));margin-bottom:8px}
+.qtext{font-size:23px;font-weight:900;line-height:1.3;margin:0 0 22px;letter-spacing:-.2px}
+@media(min-width:700px){.qtext{font-size:27px}}
+.opts{display:grid;gap:12px}
+@media(min-width:700px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:14px 16px;font-size:17px;font-weight:800;color:var(--ink);transition:transform .08s,border-color .12s,background .12s}
+.opt:hover{background:#FFFDF9}
+.opt:active{transform:translateY(2px)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--muted)}
+.opt.sel{border-color:#7CC6E8;background:#EAF7FD;color:#1A6E93}
+.opt.sel .k{border-color:#7CC6E8;color:#1A6E93}
+.opt.right{border-color:var(--green);background:#E9F8EF;color:var(--green-d)}
+.opt.wrong{border-color:var(--coral);background:#FDEDEA;color:var(--coral-d);animation:shake .35s}
+.opt[disabled]{cursor:default}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tf .opt{justify-content:center;font-size:20px;padding:26px 10px;flex-direction:column;gap:6px}
+.tf .opt .em{font-size:34px}
+.blank{display:inline-block;min-width:110px;border-bottom:3px dashed var(--line2);color:var(--c,var(--teal));text-align:center;padding:0 6px}
+/* order */
+.answerrow{min-height:132px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.answerrow .ph{color:var(--muted);font-weight:800;font-size:14px;margin:auto;text-align:center}
+.chip{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:10px 14px;font-weight:800;font-size:15.5px;text-align:left;color:var(--ink);width:100%}
+.chip .n{flex:none;width:26px;height:26px;border-radius:8px;background:var(--c,var(--teal));color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}
+.chip.used{visibility:hidden}
+.chip.right{border-color:var(--green);background:#E9F8EF}
+.chip.wrong{border-color:var(--coral);background:#FDEDEA}
+.pool{display:flex;flex-direction:column;gap:8px}
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.mt{background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:12px;font-weight:800;font-size:15px;min-height:64px;color:var(--ink);text-align:center;line-height:1.25;transition:all .12s}
+.mt.sel{border-color:#7CC6E8;background:#EAF7FD}
+.mt.ok{border-color:var(--green);background:#E9F8EF;color:var(--green-d);opacity:.55;transform:scale(.97)}
+.mt.bad{border-color:var(--coral);background:#FDEDEA;animation:shake .35s}
+/* cards */
+.brief{background:#fff;border:2px solid var(--line);border-radius:24px;padding:26px 24px;box-shadow:0 6px 0 var(--line);animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.brief .big{font-size:52px;font-weight:900;color:var(--c);letter-spacing:-1.5px;line-height:1}
+.brief .big small{font-size:18px;letter-spacing:0;color:var(--muted);margin-left:6px}
+.brief h2{margin:12px 0 8px;font-size:22px;font-weight:900}
+.brief p{margin:0;font-size:17px;line-height:1.55;font-weight:700;color:#3b4858}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:18px}
+.dots i{width:9px;height:9px;border-radius:9px;background:var(--line2)}
+.dots i.on{background:var(--c);width:24px}
+.intro{text-align:center;padding-top:10px}
+.intro .badge{width:110px;height:110px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:52px;background:var(--c);box-shadow:0 8px 0 var(--cd)}
+.intro h1{margin:0 0 6px;font-size:30px;font-weight:900}
+.intro p{margin:0 auto;max-width:460px;color:var(--muted);font-size:17px;line-height:1.5}
+.intro ul{list-style:none;padding:0;margin:20px auto 0;max-width:380px;text-align:left;display:grid;gap:8px}
+.intro li{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+
+/* footer feedback */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:2px solid var(--line);background:var(--bg);padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+.foot-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.foot.ok{background:#DDF4E6;border-color:#bfe8cf}
+.foot.no{background:#FCE3DE;border-color:#f6c8bf}
+.fb{flex:1 1 300px;display:flex;gap:12px;align-items:flex-start;animation:slideup .25s ease-out}
+@keyframes slideup{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.fb .face{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#fff}
+.fb h4{margin:0 0 4px;font-size:19px;font-weight:900}
+.foot.ok h4{color:var(--green-d)} .foot.no h4{color:var(--coral-d)}
+.fb p{margin:0;font-size:15px;font-weight:700;line-height:1.45;color:#34404d}
+.foot .btn{flex:0 0 auto;min-width:160px}
+@media(max-width:600px){.foot .btn{flex:1 1 100%}}
+
+/* results */
+.result{max-width:560px;margin:0 auto;padding:40px 18px 60px;text-align:center}
+.result h1{font-size:30px;font-weight:900;margin:10px 0 6px}
+.result p.sub{color:var(--muted);font-size:17px;margin:0 0 22px}
+.bigstars{display:flex;justify-content:center;gap:8px;font-size:54px;margin:8px 0}
+.bigstars span{display:inline-block;animation:starin .5s cubic-bezier(.3,1.6,.5,1) both}
+.bigstars span.off{filter:grayscale(1);opacity:.3}
+@keyframes starin{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1)}}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 22px}
+.rbox{border:2px solid var(--c,var(--teal));border-radius:16px;overflow:hidden;background:#fff}
+.rbox span{display:block;background:var(--c,var(--teal));color:#fff;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;padding:5px}
+.rbox b{display:block;font-size:24px;padding:10px 4px;font-weight:900}
+.ticket{margin:0 auto 24px;max-width:380px;background:#fff;border:2px solid var(--line);border-radius:18px;display:flex;overflow:hidden;text-align:left;box-shadow:0 6px 0 var(--line);animation:pop .5s .3s both cubic-bezier(.3,1.5,.5,1)}
+.ticket .l{background:var(--c);color:#fff;padding:16px;display:grid;place-items:center;font-size:34px;border-right:3px dashed #fff}
+.ticket .r{padding:14px 16px}
+.ticket .r small{color:var(--muted);font-weight:900;font-size:11px;letter-spacing:.8px;text-transform:uppercase}
+.ticket .r b{display:block;font-size:18px;font-weight:900;margin:2px 0}
+.ticket .r em{font-style:normal;color:var(--muted);font-size:13px}
+
+/* certificate */
+.cert{max-width:760px;margin:24px auto;padding:0 18px 60px}
+.certbox{background:#fff;border:3px solid var(--navy);border-radius:22px;padding:38px 30px;text-align:center;position:relative;outline:2px solid var(--amber);outline-offset:-14px}
+.certbox h1{font-size:32px;font-weight:900;margin:12px 0 4px;color:var(--navy)}
+.certbox .nm{font-size:34px;font-weight:900;color:var(--teal);border-bottom:3px solid var(--line);display:inline-block;min-width:60%;padding:6px 10px;margin:18px 0 6px}
+.certbox p{color:#475566;font-size:16px;line-height:1.5}
+.certinput{display:flex;gap:10px;margin:18px 0}
+.certinput input{flex:1;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800}
+.foot-note{max-width:1120px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);font-size:12.5px;font-weight:700}
+
+.symuted{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.45;font-weight:700}
+.syor{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--muted);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+.syor:before,.syor:after{content:"";flex:1;height:2px;background:var(--line)}
+.syjoin{display:flex;gap:8px}
+.syjoin input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:900;letter-spacing:.5px;padding:12px;border-radius:14px;border:2px solid var(--line);background:#fff;text-transform:uppercase}
+.syjoin .btn{padding:12px 16px}
+.sycode{font-size:clamp(15px,4.4vw,19px);font-weight:900;letter-spacing:.6px;color:var(--teal-d);background:#E6F4F3;border:2px dashed var(--teal);border-radius:14px;padding:12px;text-align:center;margin-bottom:10px;word-break:break-word}
+.syqr{width:168px;height:168px;margin:6px auto 12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px}
+.syqr svg{width:100%;height:100%;display:block}
+.sybtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sybtns .btn{padding:11px 8px;font-size:14px}
+.sylinks{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.syerr{margin:10px 0 0;color:var(--coral-d);font-size:13.5px;font-weight:800}
+.card.flash{animation:flash 1.2s}
+@keyframes flash{30%{box-shadow:0 0 0 6px rgba(242,163,58,.45)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:14px;font-weight:900;z-index:70;animation:slideup .25s}
+@media(max-width:480px){.brand{font-size:17px}.brand small{display:none}.pill{padding:6px 9px;font-size:14px}.topbar-in{gap:8px}}
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  .certbox,.certbox *{visibility:visible}
+  .certbox{position:absolute;left:0;top:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<canvas id="confetti"></canvas>
+<script>
+/* =========================================================
+   CONTENT — 7 thematic stations
+   Question types: mc, tf, order, match, blank
+   For mc/blank the FIRST option is correct (shuffled on display).
+   ========================================================= */
+const LESSONS = [
+{
+  id:"origins", title:"Departure", theme:"Origins & mandate", icon:"📜", c:"#0E8C8A", cd:"#0A6866",
+  blurb:"Where Etihad Rail came from, why it exists and how the network was built in stages.",
+  goals:["Know the founding law and original name","Trace the build from Stage One to a national network","Spot the milestones in the right order"],
+  cards:[
+    {big:"2009", label:"Founded", h:"A national railway, by federal law", p:"Etihad Rail was established in June 2009 under Federal Decree-Law No. 2, originally as the Union Railway Company. Its mandate: develop, build and operate the UAE's national freight and passenger railway."},
+    {big:"2004", label:"The Gulf idea", h:"Part of a bigger GCC vision", p:"In 2004 the six GCC states commissioned a feasibility study for a region-wide railway. The UAE network was designed from the start to plug into it."},
+    {big:"264", label:"km · Stage One", h:"Sulphur first", p:"Stage One opened in January 2016: a 264km line carrying granulated sulphur from ADNOC's Shah and Habshan gas fields to Ruwais for export, moving up to 22,000 tonnes a day."},
+    {big:"7/7", label:"emirates linked", h:"Stage Two joins the dots", p:"In February 2023 the network expanded to around 900km, from Ghuwaifat on the Saudi border to Fujairah on the east coast, and freight trains began running across all seven emirates."}
+  ],
+  qs:[
+    {t:"mc", q:"What was Etihad Rail originally called?", o:["Union Railway Company","Emirates Rail Corporation","Gulf Rail Authority","National Railway Company of the UAE"], e:"Etihad Rail began life in 2009 as the Union Railway Company, which also explains the name: Etihad means union."},
+    {t:"mc", q:"Which legal instrument created Etihad Rail?", o:["Federal Decree-Law No. 2 of 2009","An Abu Dhabi Executive Council resolution","A Dubai RTA decree","A GCC treaty signed in 2004"], e:"Federal Decree-Law No. 2 of 2009 set Etihad Rail up as a public joint-stock company with a federal mandate."},
+    {t:"mc", q:"What did the very first Etihad Rail trains carry?", o:["Granulated sulphur","Shipping containers","Construction aggregates","Passengers"], e:"Stage One moved granulated sulphur from Shah and Habshan to the port at Ruwais for export."},
+    {t:"blank", q:"Stage One's anchor customer was ___ .", o:["ADNOC","DP World","Borouge","Aramex"], e:"ADNOC was the first customer, shipping sulphur from its gas fields to Ruwais."},
+    {t:"tf", q:"Etihad Rail's founding mandate covers freight only.", a:false, e:"The mandate has always covered both freight and passenger services. Freight simply came first."},
+    {t:"order", q:"Put these milestones in order, earliest first.", o:["GCC states commission a regional rail study","Etihad Rail is founded","Stage One opens for sulphur freight","Network links all seven emirates","First paying passengers board"], e:"2004 study, 2009 founding, 2016 Stage One, 2023 national network, 2026 passengers."},
+    {t:"mc", q:"How long was Stage One?", o:["264km","139km","605km","900km"], e:"264km, from Shah and Habshan to Ruwais."},
+    {t:"match", q:"Match each line to its route.", p:[["Stage One","Shah & Habshan to Ruwais"],["Stage Two","Ghuwaifat to Fujairah"],["Hafeet Rail","Abu Dhabi to Sohar"],["High-speed phase one","Al Zahiyah to Al Jaddaf"]], e:"Four lines, four eras: sulphur freight, the national network, the Oman link and the high-speed future."}
+  ]
+},
+{
+  id:"governance", title:"The Signal Box", theme:"Ownership & governance", icon:"🏛️", c:"#14324A", cd:"#0A1D2C",
+  blurb:"Who owns Etihad Rail, who leads it and who regulates it.",
+  goals:["Name the chairman and CEO","Follow the ownership chain up to L'imad","Know the federal regulator"],
+  cards:[
+    {big:"Chair", label:"& CEO", h:"Who leads", p:"H.H. Sheikh Theyab bin Mohamed bin Zayed Al Nahyan chairs Etihad Rail. H.E. Shadi Malak is CEO, and he also chairs the Hafeet Rail joint venture with Oman."},
+    {big:"L'imad", label:"top of the chain", h:"Sovereign ownership", p:"Etihad Rail sat in ADQ's portfolio. On 30 January 2026, Abu Dhabi consolidated ADQ under L'imad Holding, chaired by Crown Prince Sheikh Khaled bin Mohamed. Etihad Rail now sits in L'imad's Ports & Logistics platform with AD Ports Group and Aramex."},
+    {big:"Multi", label:"emirate board", h:"A union on the board", p:"The board brings in transport leaders from across the emirates, including Mohamed Ali Al Shorafa of Abu Dhabi's Department of Municipalities and Transport and Mattar Al Tayer, head of Dubai's RTA."},
+    {big:"8/2020", label:"railway law", h:"The rulebook", p:"Federal Law No. 8 of 2020 regulates railways in the UAE and names the Ministry of Energy and Infrastructure as the federal railway regulator."}
+  ],
+  qs:[
+    {t:"mc", q:"Who chairs Etihad Rail?", o:["H.H. Sheikh Theyab bin Mohamed bin Zayed","H.H. Sheikh Khaled bin Mohamed bin Zayed","H.H. Sheikh Mansour bin Zayed","H.H. Sheikh Hamdan bin Zayed"], e:"Sheikh Theyab chairs Etihad Rail and is present at almost every major milestone."},
+    {t:"mc", q:"Who is Etihad Rail's CEO?", o:["Shadi Malak","Azza Al Suwaidi","Omar Alsebeyi","Mattar Al Tayer"], e:"Shadi Malak is CEO of Etihad Rail and chairman of Hafeet Rail."},
+    {t:"mc", q:"Since January 2026, which sovereign investor sits at the top of Etihad Rail's ownership chain?", o:["L'imad Holding","ADIA","Mubadala","ADNOC"], e:"ADQ's assets were consolidated under L'imad on 30 January 2026."},
+    {t:"mc", q:"Who chairs L'imad?", o:["Sheikh Khaled bin Mohamed, Crown Prince of Abu Dhabi","Sheikh Theyab bin Mohamed","Sheikh Tahnoun bin Zayed","Sheikh Hamdan bin Mohammed"], e:"Abu Dhabi's Crown Prince chairs L'imad, one of the emirate's principal sovereign investors alongside ADIA and Mubadala."},
+    {t:"tf", q:"Etihad Rail sits in L'imad's Ports & Logistics platform alongside AD Ports Group and Aramex.", a:true, e:"Same family: rail, ports and logistics under one sovereign roof, which is why rail-port deals like Fujairah–ICAD make strategic sense."},
+    {t:"mc", q:"Which body is the federal railway regulator?", o:["Ministry of Energy and Infrastructure","Dubai Roads and Transport Authority","Abu Dhabi Integrated Transport Centre","GCC Secretariat"], e:"Federal Law No. 8 of 2020 makes the Ministry of Energy and Infrastructure the regulator for federal railways."},
+    {t:"match", q:"Match each leader to their role.", p:[["Shadi Malak","CEO, Etihad Rail"],["Azza Al Suwaidi","Chief Operating Officer"],["Omar Alsebeyi","CEO, Etihad Rail Freight"],["Mattar Al Tayer","Board member & head of Dubai RTA"]], e:"Four names worth knowing before any client meeting."},
+    {t:"blank", q:"Railways in the UAE are regulated under Federal Law No. ___ of 2020.", o:["8","2","50","11"], e:"Federal Law No. 8 of 2020. Law No. 2 of 2009 is the one that created the company."}
+  ]
+},
+{
+  id:"network", title:"The Line", theme:"The network", icon:"🛤️", c:"#C47E1A", cd:"#94600F",
+  blurb:"The physical railway: how far it runs, what it crosses and how it was engineered for the desert.",
+  goals:["Picture the route end to end","Remember the engineering headline numbers","Know how the network protects wildlife"],
+  cards:[
+    {big:"~900", label:"km", h:"Border to coast", p:"The main line runs from Ghuwaifat on the Saudi border, through Ruwais and Abu Dhabi, up to Dubai and Sharjah and across the Hajar Mountains to Fujairah, linking all seven emirates."},
+    {big:"593", label:"bridges & crossings", h:"Built through dunes and mountains", p:"Construction needed 593 bridges and crossings and nine tunnels totalling 6.5km, mostly where the line climbs through the mountains towards the east coast."},
+    {big:"ETCS L2", label:"signalling", h:"European standards", p:"The network uses standard 1,435mm gauge and European Train Control System Level 2 signalling. Operations are anchored at the Al Mirfa depot in Al Dhafra."},
+    {big:"45", label:"gazelle crossings", h:"Room for wildlife", p:"The line includes 45 gazelle crossings, 16 camel crossings and 129 reptile crossings, and more than 300 animals were relocated safely during construction."}
+  ],
+  qs:[
+    {t:"mc", q:"Roughly how long is the national network?", o:["900km","250km","2,100km","450km"], e:"About 900km, from Ghuwaifat to Fujairah. The 2,100km figure belongs to the planned GCC Railway."},
+    {t:"mc", q:"Where is the network's western end?", o:["Ghuwaifat, on the Saudi border","Al Ain, on the Oman border","Ruwais port","Sohar"], e:"Ghuwaifat sits on the Saudi border, ready for a future GCC connection."},
+    {t:"mc", q:"How many tunnels are on the network?", o:["9","3","15","27"], e:"Nine tunnels, totalling 6.5km."},
+    {t:"tf", q:"The network uses European Train Control System Level 2 signalling.", a:true, e:"ETCS Level 2 is the European standard for signalling and train control."},
+    {t:"blank", q:"The track uses standard gauge: ___ mm.", o:["1,435","1,000","1,520","1,676"], e:"1,435mm is standard gauge, the same as most of Europe and the Saudi network."},
+    {t:"mc", q:"How many camel crossings were built into the line?", o:["16","4","45","129"], e:"16 for camels. 45 is the gazelle figure and 129 the reptile figure."},
+    {t:"mc", q:"Which Al Dhafra town hosts the main operations depot?", o:["Al Mirfa","Liwa","Al Sila","Madinat Zayed"], e:"Al Mirfa is the operational heart where locomotives and wagons are maintained."},
+    {t:"mc", q:"How many bridges and crossings does the network have?", o:["593","93","1,200","59"], e:"593. Hafeet Rail, by contrast, is building 92 bridges on its 238km line."}
+  ]
+},
+{
+  id:"freight", title:"Heavy Haul", theme:"Freight", icon:"📦", c:"#B33B28", cd:"#86291B",
+  blurb:"Freight is the backbone of the business. Fleet, terminals, volumes and the deals that fill the trains.",
+  goals:["Know the fleet and who built it","Name the port terminals","Understand why freight rail matters for resilience"],
+  cards:[
+    {big:"38", label:"locomotives", h:"Built for sand and heat", p:"The freight fleet is 38 EMD SD70 locomotives from Progress Rail, a Caterpillar company, fitted with sand filtration, plus more than 1,000 wagons. One locomotive pulls 100 wagons, the load of about 300 trucks."},
+    {big:"11", label:"terminals", h:"Four of them at ports", p:"Freight runs across 11 terminals, including the ports of Ruwais, Khalifa, Jebel Ali and Fujairah, plus inland hubs such as ICAD, Al Ghail and Ghuwaifat."},
+    {big:"60M", label:"tonnes by 2030", h:"The volume ambition", p:"The target is more than 60 million tonnes of freight a year by 2030. In 2026 the railway moved 1.8 million tonnes of sulphur, over 4 million tonnes of aggregates and more than 129,000 containers, removing over 340,000 truck journeys."},
+    {big:"3×", label:"weekly", h:"Fujairah to ICAD", p:"In September 2026 Etihad Rail Freight and AD Ports Group launched a direct thrice-weekly service from Fujairah Terminals to ICAD, with customs clearance on arrival. It gives east-coast cargo an inland route into Abu Dhabi."}
+  ],
+  qs:[
+    {t:"mc", q:"Who built Etihad Rail's freight locomotives?", o:["Progress Rail (Caterpillar)","Siemens Mobility","Alstom","CAF"], e:"38 EMD SD70 locomotives from Progress Rail. CAF built some of the passenger trains."},
+    {t:"mc", q:"One 100-wagon freight train replaces roughly how many trucks?", o:["300","30","1,000","3,000"], e:"About 300 trucks, which is why rail cuts congestion and emissions."},
+    {t:"mc", q:"How many freight terminals does the network serve?", o:["11","4","7","25"], e:"11 terminals, four of them at ports."},
+    {t:"mc", q:"Which of these is the odd one out among the four port terminals?", o:["Sohar","Ruwais","Khalifa","Jebel Ali"], e:"Sohar is in Oman and will be reached via Hafeet Rail. The four UAE port terminals are Ruwais, Khalifa, Jebel Ali and Fujairah."},
+    {t:"blank", q:"The freight target for 2030 is more than ___ million tonnes a year.", o:["60","6","600","16"], e:"60 million tonnes a year by 2030."},
+    {t:"tf", q:"The Fujairah–ICAD service lets cargo clear customs inland at ICAD.", a:true, e:"Cargo arriving at Fujairah moves by rail to ICAD, where customs clearance, inspection and release happen close to the customer."},
+    {t:"mc", q:"How long is the freight partnership Etihad Rail signed with DHL Global Forwarding in 2023?", o:["20 years","5 years","10 years","50 years"], e:"A 20-year joint venture that puts rail at the centre of DHL's UAE distribution."},
+    {t:"mc", q:"Roughly how much does rail cut carbon emissions per trip compared with road?", o:["70–80%","10–15%","30–40%","95–100%"], e:"Etihad Rail cites a 70–80% reduction per trip."}
+  ]
+},
+{
+  id:"passengers", title:"All Aboard", theme:"Passenger services", icon:"🚆", c:"#2A8A51", cd:"#1C6439",
+  blurb:"2026 was the year people got on board. Launch dates, trains, stations and early results.",
+  goals:["Know the launch sequence","Describe the fleet and who runs it","Quote the first ridership numbers"],
+  cards:[
+    {big:"30 Jun", label:"2026", h:"First paying passengers", p:"The first scheduled service ran from Fujairah to Abu Dhabi on 30 June 2026, taking 1 hour 45 minutes. The official network launch followed on 30 September, adding Dubai (Al Yalayis) and Al Dhaid in Sharjah."},
+    {big:"13", label:"trains", h:"The fleet", p:"Nine seven-car trains from CAF and four five-car trains from CRRC, all diesel. Each carries up to 400 passengers at up to 200km/h, with Comfort and Premium classes."},
+    {big:"50:50", label:"with Keolis", h:"Who runs the trains", p:"Passenger trains are operated by Etihad Rail Mobility, a 50:50 joint venture with Keolis, the French operator that also runs the Dubai Metro and Tram."},
+    {big:"120K", label:"tickets in month one", h:"Early demand", p:"120,000 tickets were sold in the first 30 days after the official launch. Liwa and Madinat Zayed opened a month early on 30 November. The remaining Al Dhafra stations follow on 30 December and Sharjah University City on 30 March 2027. The long-run goal is 10 million passengers a year."}
+  ],
+  qs:[
+    {t:"mc", q:"Which route carried the UAE's first paying intercity rail passengers?", o:["Fujairah to Abu Dhabi","Dubai to Abu Dhabi","Abu Dhabi to Liwa","Sharjah to Dubai"], e:"The introductory service linked Fujairah and Abu Dhabi from 30 June 2026."},
+    {t:"mc", q:"Who operates Etihad Rail's passenger trains?", o:["Etihad Rail Mobility, a 50:50 JV with Keolis","Dubai RTA","Deutsche Bahn","Etihad Airways"], e:"Etihad Rail Mobility combines Etihad Rail's network with Keolis's operating know-how."},
+    {t:"mc", q:"How many passenger trains are in the fleet?", o:["13","4","38","40"], e:"13 trains: nine from CAF and four from CRRC. 38 is the freight locomotive count."},
+    {t:"blank", q:"Passenger trains run at up to ___ km/h.", o:["200","120","320","350"], e:"200km/h. 120 is freight speed, and 320/350 belong to the future high-speed line."},
+    {t:"order", q:"Put the passenger rollout in order.", o:["Abu Dhabi–Fujairah introductory service","Official launch with Dubai and Al Dhaid","Liwa and Madinat Zayed open","Al Sila, Al Dhannah and Al Mirfa open","Sharjah University City opens"], e:"30 June, 30 September, 30 November and 30 December 2026, then 30 March 2027."},
+    {t:"tf", q:"Liwa and Madinat Zayed stations opened a month ahead of schedule.", a:true, e:"Sheikh Hamdan bin Zayed directed the earlier date so the stations would be ready for the Liwa festival season."},
+    {t:"mc", q:"Where is Etihad Rail's Dubai station?", o:["Al Yalayis, near Jumeirah Golf Estates","Dubai Creek","Al Maktoum International Airport","Dubai Marina"], e:"Al Yalayis, linked by footbridge to the Metro Red Line. A second conventional Dubai station is planned at Meydan."},
+    {t:"mc", q:"How many tickets were sold in the first 30 days after the official launch?", o:["120,000","12,000","1.2 million","50,000"], e:"120,000 tickets between 30 September and 30 October 2026."}
+  ]
+},
+{
+  id:"partners", title:"Coupled Up", theme:"Partners & joint ventures", icon:"🤝", c:"#6A4FB3", cd:"#4C3888",
+  blurb:"Etihad Rail rarely works alone. The joint ventures and partnerships that extend its reach.",
+  goals:["Map the joint ventures and their partners","Explain why journeys beyond the station matter","Link each partner to its deal"],
+  cards:[
+    {big:"3", label:"partners in Hafeet", h:"The Oman link", p:"Hafeet Rail is a joint venture of Etihad Rail, Oman Rail and Mubadala, named after Jebel Hafeet, the mountain on the UAE–Oman border that the line passes."},
+    {big:"20", label:"years with DHL", h:"Freight partners", p:"A 20-year joint venture with DHL Global Forwarding and the Fujairah–ICAD service with AD Ports Group put rail at the centre of UAE logistics. Stage One was first run by Etihad Rail DB, a joint venture with Deutsche Bahn."},
+    {big:"✈️ + 🚆", label:"", h:"Air meets rail", p:"In September 2026 Etihad Airways and Etihad Rail signed an MoU to explore shuttles between Zayed International Airport and Mohamed bin Zayed City station, plus combined air-and-rail bookings."},
+    {big:"Door to door", label:"", h:"Connecting the last mile", p:"In 2026 Etihad Rail made a string of deals for the journey to and from the station: Q Mobility and Parkin run station parking, Miral links the Abu Dhabi station to the free Yas Express shuttle, and Citymapper now shows Etihad Rail in its journey planner."}
+  ],
+  qs:[
+    {t:"match", q:"Match each partner to its deal.", p:[["Keolis","Runs passenger trains"],["Miral","Yas Island shuttle link"],["Parkin","Dubai station parking"],["Citymapper","Journey planning app"]], e:"Each partnership solves one piece of the passenger journey."},
+    {t:"mc", q:"Who are the three shareholders in Hafeet Rail?", o:["Etihad Rail, Oman Rail and Mubadala","Etihad Rail, ADNOC and Asyad","Etihad Rail, Keolis and Oman Rail","L'imad, Mubadala and ADIA"], e:"Etihad Rail, Oman Rail and Mubadala Investment Company."},
+    {t:"mc", q:"What is Hafeet Rail named after?", o:["Jebel Hafeet, a mountain on the UAE–Oman border","A founding engineer","An Omani port","The Arabic word for speed"], e:"Jebel Hafeet marks the corridor the railway passes through."},
+    {t:"tf", q:"Keolis, Etihad Rail's passenger partner, also operates the Dubai Metro.", a:true, e:"Keolis runs the Dubai Metro and Tram, which helps with joining up rail across the UAE."},
+    {t:"mc", q:"The Etihad Airways MoU explores shuttles between which two points?", o:["Zayed International Airport and Mohamed bin Zayed City station","Dubai International and Al Yalayis station","Al Maktoum Airport and Al Jaddaf","Fujairah Airport and Fujairah station"], e:"The airport–station link makes Abu Dhabi a gateway to the rest of the UAE by train."},
+    {t:"mc", q:"What was the joint venture with Deutsche Bahn that first ran Stage One called?", o:["Etihad Rail DB","Etihad Rail Mobility","Union DB Freight","Hafeet DB"], e:"Etihad Rail DB was set up in 2013 to operate and maintain Stage One."},
+    {t:"mc", q:"Who partnered with Etihad Rail Freight on the Fujairah–ICAD service?", o:["AD Ports Group","DP World","DHL","Aramex"], e:"AD Ports Group, a sister company under L'imad."},
+    {t:"blank", q:"Parking at the Abu Dhabi, Al Dhaid and Fujairah stations is run by ___ .", o:["Q Mobility","Parkin","Yango","Careem"], e:"Q Mobility runs those three. Parkin runs Dubai's Al Yalayis station."}
+  ]
+},
+{
+  id:"future", title:"Next Stations", theme:"The road ahead", icon:"🚄", c:"#1A6E93", cd:"#114E6A",
+  blurb:"High-speed rail, the Oman link and the GCC Railway: where the network goes next.",
+  goals:["Separate today's trains from tomorrow's high-speed line","Track Hafeet Rail's progress","Place the UAE in the GCC Railway"],
+  cards:[
+    {big:"30", label:"minutes", h:"Abu Dhabi–Dubai high-speed rail", p:"A separate electrified line of about 150km from Al Zahiyah to Al Jaddaf, with five stations including Abu Dhabi airport. Design speed is 350km/h and operating speed 320km/h. Contracts worth over US$8bn were awarded in February 2026."},
+    {big:"2030", label:"or 2031?", h:"Watch the date", p:"Construction began in August 2026. Etihad Rail gave 2030 when it awarded the contracts, and contractor Kalyon has since said 2031. In Dubai the line will stop at Al Maktoum International Airport and Al Jaddaf."},
+    {big:"60%+", label:"complete", h:"Hafeet Rail", p:"The 238km UAE–Oman line passed 60% complete in December 2026, with 59 of 92 bridges built and the first four locomotives manufactured. Abu Dhabi to Sohar will take about 1 hour 40 minutes."},
+    {big:"2,186", label:"km GCC line", h:"The Gulf Railway", p:"The GCC Railway is planned to run from Kuwait through Saudi Arabia, Bahrain and Qatar to the UAE and on to Muscat, with a December 2030 target. Etihad Rail's CEO says Abu Dhabi to Riyadh could take under five hours."}
+  ],
+  qs:[
+    {t:"mc", q:"How long will Abu Dhabi to Dubai take on the high-speed line?", o:["About 30 minutes","About 57 minutes","About 90 minutes","About 15 minutes"], e:"30 minutes. Today's conventional trains take about an hour."},
+    {t:"blank", q:"High-speed trains will operate at ___ km/h.", o:["320","200","250","400"], e:"320km/h operating speed, with a 350km/h design speed."},
+    {t:"tf", q:"The high-speed line will run on the existing freight tracks.", a:false, e:"High-speed rail gets its own fully electrified line with separate stations. Today's diesel passenger trains share the freight network."},
+    {t:"mc", q:"How far along was Hafeet Rail by December 2026?", o:["More than 60% complete","About 10% complete","Fully complete","40% complete"], e:"More than 60%, up from 40% in April 2026."},
+    {t:"mc", q:"How long is Hafeet Rail?", o:["238km","900km","150km","2,186km"], e:"238km, from Sohar through Al Buraimi to Al Ain and onto the UAE network."},
+    {t:"mc", q:"Where will the high-speed line stop in Dubai?", o:["Al Maktoum International Airport and Al Jaddaf","Al Yalayis and Meydan","Dubai Marina and Deira","Jebel Ali and Downtown"], e:"Two high-speed stops in Dubai. Al Yalayis and Meydan are on the conventional network."},
+    {t:"mc", q:"What is the GCC Railway's target completion date?", o:["December 2030","December 2026","2040","2028"], e:"December 2030, linking all six GCC states."},
+    {t:"order", q:"Put these upcoming milestones in order.", o:["Last Al Dhafra stations open","Sharjah University City station opens","GCC Railway target date","Kalyon's high-speed completion target"], e:"December 2026, March 2027, December 2030, 2031."}
+  ]
+}
+];
+
+const PRAISE = ["Right on schedule!","Full steam ahead!","Smooth ride!","Station reached!","Green signal!","Perfect timing!"];
+const OOPS   = ["Missed that stop","Signal check","Let's reroute","Wrong platform"];
+
+/* =========================================================
+   STATE & STORAGE
+   Progress is kept in separate localStorage keys so that two devices can be combined cleanly:
+     tr_l_<lesson>  {done,stars,best}   synced, merged by taking the best of both
+     tr_xp_<device> {xp,answered,correct} synced, each device owns its own record and totals are summed
+     tr_streak      {streak,lastDay}    synced, the later day wins
+     tr_name        certificate name    synced, newest wins
+     tr_sound, tr_dev, tr_sync_*         this device only
+   ========================================================= */
+const P = "tr_";
+const LS = {mem:{},
+  get(k){ try{ const v=localStorage.getItem(k); if(v!==null) return v; }catch(e){} return (k in this.mem)?this.mem[k]:null; },
+  set(k,v){ this.mem[k]=v; try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ delete this.mem[k]; try{ localStorage.removeItem(k); }catch(e){} },
+  keys(){ const s=new Set(Object.keys(this.mem)); try{ for(let i=0;i<localStorage.length;i++) s.add(localStorage.key(i)); }catch(e){} return [...s]; }
+};
+const J = (s,d) => { try{ return s ? JSON.parse(s) : d; }catch(e){ return d; } };
+const DEV = (()=>{ let d=LS.get(P+"dev"); if(!d||!/^[a-z0-9]{6,10}$/.test(d)){ d=Math.random().toString(36).slice(2,10).replace(/[^a-z0-9]/g,"x").padEnd(8,"x"); LS.set(P+"dev",d); } return d; })();
+const isSyncKey = k => /^tr_(l_[a-z]+|xp_[a-z0-9]+|streak|name)$/.test(k);
+(function migrate(){ // first version kept everything under one key
+  const old=J(LS.get("trackrecord_etihadrail_v1"),null); if(!old) return;
+  Object.entries(old.lessons||{}).forEach(([id,v])=>LS.set(P+"l_"+id,JSON.stringify(v)));
+  LS.set(P+"xp_"+DEV,JSON.stringify({xp:old.xp||0,answered:old.answered||0,correct:old.correct||0}));
+  LS.set(P+"streak",JSON.stringify({streak:old.streak||0,lastDay:old.lastDay||null}));
+  if(old.name) LS.set(P+"name",old.name); LS.set(P+"sound",old.sound===false?"0":"1");
+  LS.del("trackrecord_etihadrail_v1");
+})();
+function load(){
+  const S={sound:LS.get(P+"sound")!=="0", name:LS.get(P+"name")||"", lessons:{},
+    mine:Object.assign({xp:0,answered:0,correct:0},J(LS.get(P+"xp_"+DEV),{})), others:{xp:0,answered:0,correct:0,devices:0}};
+  LESSONS.forEach(l=>{ const v=J(LS.get(P+"l_"+l.id),null); if(v) S.lessons[l.id]=v; });
+  LS.keys().forEach(k=>{ if(k.startsWith(P+"xp_") && k!==P+"xp_"+DEV){ const v=J(LS.get(k),null); if(v){ S.others.xp+=v.xp||0; S.others.answered+=v.answered||0; S.others.correct+=v.correct||0; S.others.devices++; } } });
+  const st=J(LS.get(P+"streak"),{}); S.streak=st.streak||0; S.lastDay=st.lastDay||null;
+  return S;
+}
+function save(){
+  const w=(k,v)=>{ if(LS.get(k)!==v){ LS.set(k,v); syncTouch(k); } };
+  w(P+"xp_"+DEV, JSON.stringify(S.mine));
+  LESSONS.forEach(l=>{ if(S.lessons[l.id]) w(P+"l_"+l.id, JSON.stringify(S.lessons[l.id])); });
+  if(S.lastDay) w(P+"streak", JSON.stringify({streak:S.streak,lastDay:S.lastDay}));
+  if(S.name || LS.get(P+"name")!==null) w(P+"name", S.name);
+  LS.set(P+"sound", S.sound?"1":"0");
+}
+let S = load();
+const tot = () => ({xp:S.mine.xp+S.others.xp, answered:S.mine.answered+S.others.answered, correct:S.mine.correct+S.others.correct});
+function reloadState(){ const mine=S.mine; S=load(); S.mine=mine; } // keep this device's in-flight XP
+function todayStr(d=new Date()){ const z=new Date(d.getTime()-d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); }
+function bumpStreak(){
+  const t=todayStr(); if(S.lastDay===t) return;
+  const y=new Date(); y.setDate(y.getDate()-1);
+  S.streak = (S.lastDay===todayStr(y)) ? S.streak+1 : 1;
+  S.lastDay=t;
+}
+function resetAll(){
+  syncStop(false,true);
+  LS.keys().forEach(k=>{ if(k.startsWith(P) && k!==P+"dev" && k!==P+"sound") LS.del(k); });
+  S=load();
+}
+
+/* =========================================================
+   SYNC: link your own devices with a code (reused from Specula).
+   The server stores each key with a timestamp; this client merges progress so nothing is lost:
+   lessons keep the best result from any device, XP is summed across devices, the latest streak day wins.
+   ========================================================= */
+const SY = {code:LS.get(P+"sync_code")||"", t:J(LS.get(P+"sync_t"),{}), dirty:new Set(), timer:null, at:+LS.get(P+"sync_at")||0, err:"", busy:false};
+const syncSaveT = () => LS.set(P+"sync_t", JSON.stringify(SY.t));
+function syncTouch(k){
+  if(!isSyncKey(k)) return;
+  SY.t[k]=Date.now(); syncSaveT();
+  if(!SY.code) return;
+  SY.dirty.add(k); clearTimeout(SY.timer); SY.timer=setTimeout(syncPush,2500);
+}
+const syncLocalKeys = () => LS.keys().filter(isSyncKey);
+const packKeys = list => Object.fromEntries(list.map(k=>[k,{t:SY.t[k]||1,v:LS.get(k)}]).filter(([,x])=>x.v!==null));
+function mergeVal(k, local, remote){ // returns the value to keep, or null for newest-wins keys
+  if(k.startsWith(P+"l_")){ const a=J(local,null), b=J(remote,null); if(!a) return remote; if(!b) return local;
+    return JSON.stringify({done:!!(a.done||b.done), stars:Math.max(a.stars||0,b.stars||0), best:Math.max(a.best||0,b.best||0)}); }
+  if(k===P+"streak"){ const a=J(local,null), b=J(remote,null); if(!a||!a.lastDay) return remote; if(!b||!b.lastDay) return local;
+    if(a.lastDay!==b.lastDay) return a.lastDay>b.lastDay?local:remote; return (a.streak||0)>=(b.streak||0)?local:remote; }
+  return null;
+}
+function syncApply(doc){
+  let changed=false;
+  for(const [k,x] of Object.entries((doc&&doc.keys)||{})){
+    if(!isSyncKey(k) || k===P+"xp_"+DEV) continue; // this device owns its own XP record
+    const local=LS.get(k), m = local===null ? null : mergeVal(k,local,x.v);
+    if(m!==null){
+      if(m!==local){ LS.set(k,m); changed=true; }
+      if(m!==x.v){ SY.t[k]=Date.now(); SY.dirty.add(k); } else SY.t[k]=Math.max(SY.t[k]||0,x.t);
+    } else if(x.t>(SY.t[k]||0)){
+      if(local!==x.v){ LS.set(k,x.v); changed=true; } SY.t[k]=x.t;
+    }
+  }
+  syncSaveT(); return changed;
+}
+function syncRefresh(){ if(!L && document.querySelector(".home")) renderHome(true); }
+function syncDone(){ SY.at=Date.now(); SY.err=""; LS.set(P+"sync_at",String(SY.at)); syncRefresh(); }
+function syncFail(j){ SY.err=(j&&j.message)||(location.protocol==="file:"?"Sync works on the hosted site, not on a downloaded copy.":"Couldn't reach the sync server just now. Your progress is safe on this device."); syncRefresh(); }
+const api = (q,opt) => fetch("/api/sync"+q,opt).then(r=>r.json());
+async function syncPush(){
+  if(!SY.code || !SY.dirty.size) return;
+  const keys=packKeys([...SY.dirty]); SY.dirty.clear();
+  try{
+    const j=await api("?code="+encodeURIComponent(SY.code),{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({keys})});
+    if(j.error){ Object.keys(keys).forEach(k=>SY.dirty.add(k)); return syncFail(j); }
+    if(syncApply(j.doc)) reloadState();
+    if(SY.dirty.size){ clearTimeout(SY.timer); SY.timer=setTimeout(syncPush,1000); }
+    syncDone();
+  }catch(e){ Object.keys(keys).forEach(k=>SY.dirty.add(k)); syncFail(); }
+}
+async function syncPull(){
+  if(!SY.code || SY.busy) return; SY.busy=true;
+  try{
+    const j=await api("?code="+encodeURIComponent(SY.code),{cache:"no-store"});
+    if(j.error) return syncFail(j);
+    const remote=j.doc.keys||{};
+    syncLocalKeys().forEach(k=>{ if(!remote[k] || (SY.t[k]||0)>remote[k].t) SY.dirty.add(k); });
+    if(syncApply(j.doc)) reloadState();
+    if(SY.dirty.size) await syncPush(); else syncDone();
+  }catch(e){ syncFail(); } finally{ SY.busy=false; }
+}
+async function syncStart(){
+  SY.err=""; save();
+  try{
+    const j=await api("",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({keys:packKeys(syncLocalKeys())})});
+    if(j.error) return syncFail(j);
+    SY.code=j.code; LS.set(P+"sync_code",SY.code); sfx.ok(); toast("Sync on · code "+SY.code); syncDone();
+  }catch(e){ syncFail(); }
+}
+async function syncJoin(raw, ask=true){
+  const code=(raw||"").toUpperCase().replace(/[^A-Z0-9]+/g,"-").replace(/^-|-$/g,"");
+  if(!code){ toast("Type the code from your other device"); return; }
+  SY.err="";
+  try{
+    const j=await api("?code="+encodeURIComponent(code),{cache:"no-store"});
+    if(j.error) return syncFail(j);
+    if(ask && !confirmBox("Link this device to "+code+"? Progress from both devices will be combined, keeping the best result for every station.")) return;
+    save();
+    SY.code=code; LS.set(P+"sync_code",code);
+    syncApply(j.doc);
+    const remote=j.doc.keys||{};
+    syncLocalKeys().forEach(k=>{ if(!remote[k] || (SY.t[k]||0)>remote[k].t) SY.dirty.add(k); });
+    reloadState(); await syncPush(); sfx.win(); toast("Devices linked · progress combined"); syncDone();
+  }catch(e){ syncFail(); }
+}
+function syncStop(del, quiet){
+  const code=SY.code; if(!code) return;
+  if(del){ if(!confirmBox("Delete the copy stored under "+code+"? Each device keeps its own progress but stops syncing.")) return; fetch("/api/sync?code="+encodeURIComponent(code),{method:"DELETE"}).catch(()=>{}); }
+  SY.code=""; SY.dirty.clear(); SY.err=""; LS.del(P+"sync_code");
+  if(!quiet){ toast(del?"Synced copy deleted":"Sync off on this device"); syncRefresh(); }
+}
+function agoText(t){ if(!t) return ""; const s=Math.round((Date.now()-t)/1000); if(s<45) return "just now"; const m=Math.round(s/60); if(m<60) return m+" min ago"; const h=Math.round(m/60); if(h<24) return h+" h ago"; return Math.round(h/24)+" d ago"; }
+function syncCard(){
+  const err = SY.err ? `<p class="syerr">${esc(SY.err)}</p>` : "";
+  if(!SY.code) return `<div class="card" id="synccard"><h3>📱 Sync your devices</h3>
+    <p class="symuted">Start on your laptop, carry on on your phone. Link them with a code, no account needed.</p>
+    <button class="btn block" data-act="sync-start">Start sync</button>
+    <div class="syor"><span>or join with a code</span></div>
+    <div class="syjoin"><input id="syJoin" placeholder="WORD-WORD-WORD-00" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Sync code from your other device"><button class="btn ghost" data-act="sync-join">Join</button></div>${err}</div>`;
+  const link = location.protocol.startsWith("http") ? location.origin+location.pathname+"?join="+encodeURIComponent(SY.code) : "";
+  return `<div class="card" id="synccard"><h3>📱 Devices linked</h3>
+    <div class="sycode">${esc(SY.code)}</div>
+    <p class="symuted">${link?"Scan with your other device's camera, or type the code there under <b>Sync your devices</b>.":"On your other device, type this code under <b>Sync your devices</b>."}</p>
+    ${link?`<div class="syqr" id="syqr" data-link="${esc(link)}"></div>`:""}
+    <div class="sybtns"><button class="btn ghost" data-act="sync-copy">Copy code</button><button class="btn ghost" data-act="sync-now">Sync now</button></div>
+    <p class="symuted" style="margin-top:10px">Last synced ${agoText(SY.at)||"not yet"}${S.others.devices?` · ${S.others.devices+1} devices`:""}. Keep the code to yourself: anyone with it can see and change this progress.</p>
+    <div class="sylinks"><button class="linkbtn" data-act="sync-stop">Stop on this device</button><button class="linkbtn" data-act="sync-delete">Delete synced copy</button></div>${err}</div>`;
+}
+let qrLib=null;
+function drawQR(){
+  const el=document.getElementById("syqr"); if(!el) return;
+  const go=()=>{ try{ const q=qrcode(0,"M"); q.addData(el.dataset.link); q.make(); el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true}); }catch(e){ el.remove(); } };
+  if(window.qrcode) return go();
+  if(!qrLib){ qrLib=new Promise((res,rej)=>{ const s=document.createElement("script"); s.src="/vendor/qrcode.js"; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+  qrLib.then(go).catch(()=>{ const e2=document.getElementById("syqr"); e2&&e2.remove(); });
+}
+function confirmBox(msg){ try{ return window.confirm(msg); }catch(e){ return true; } }
+if(SY.code) setTimeout(syncPull,1200);
+setInterval(()=>{ if(!document.hidden) syncPull(); },2*60*1000);
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) syncPush(); else syncPull(); });
+window.addEventListener("pagehide",()=>{ if(SY.code&&SY.dirty.size) fetch("/api/sync?code="+encodeURIComponent(SY.code),{method:"PUT",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({keys:packKeys([...SY.dirty])})}).catch(()=>{}); });
+
+function doneCount(){return LESSONS.filter(l=>S.lessons[l.id]&&S.lessons[l.id].done).length;}
+function unlockedIndex(){let i=0; while(i<LESSONS.length && S.lessons[LESSONS[i].id] && S.lessons[LESSONS[i].id].done) i++; return i;}
+
+/* =========================================================
+   SOUND (tiny WebAudio blips)
+   ========================================================= */
+let AC=null;
+function tone(freqs,dur=.09,type="sine",vol=.05){
+  if(!S.sound) return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const t=AC.currentTime;
+    freqs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+      g.gain.setValueAtTime(vol,t+i*dur);g.gain.exponentialRampToValueAtTime(.0001,t+i*dur+dur*1.8);
+      o.connect(g);g.connect(AC.destination);o.start(t+i*dur);o.stop(t+i*dur+dur*2);});
+  }catch(e){}
+}
+const sfx={ok:()=>tone([660,990],.08,"triangle",.06), no:()=>tone([196,147],.12,"square",.025), tap:()=>tone([520],.03,"sine",.02), win:()=>tone([523,659,784,1047],.11,"triangle",.06)};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function shuffleDiff(a){ if(a.length<2) return a.slice(); let s; let n=0; do{s=shuffle(a);n++;}while(n<10 && s.every((v,i)=>v===a[i])); return s;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1800);}
+function cssC(l){return `--c:${l.c};--cd:${l.cd}`;}
+
+const MASCOT = (size=64)=>`<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
+  <rect x="10" y="8" width="44" height="44" rx="14" fill="#0E8C8A"/>
+  <rect x="10" y="38" width="44" height="14" rx="7" fill="#0A6866"/>
+  <rect x="17" y="14" width="30" height="16" rx="6" fill="#DFF4F3"/>
+  <circle cx="26" cy="22" r="3.2" fill="#1C2A39"/><circle cx="38" cy="22" r="3.2" fill="#1C2A39"/>
+  <circle cx="27" cy="21" r="1" fill="#fff"/><circle cx="39" cy="21" r="1" fill="#fff"/>
+  <path d="M27 26 Q32 30 37 26" stroke="#1C2A39" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <circle cx="19" cy="44" r="3.5" fill="#F2A33A"/><circle cx="45" cy="44" r="3.5" fill="#F2A33A"/>
+  <rect x="28" y="2" width="8" height="8" rx="3" fill="#F2A33A"/>
+  <rect x="14" y="52" width="10" height="6" rx="3" fill="#1C2A39"/><rect x="40" y="52" width="10" height="6" rx="3" fill="#1C2A39"/>
+</svg>`;
+
+function topbar(){
+  return `<header class="topbar"><div class="topbar-in">
+    <div class="brand">${MASCOT(38)}<div>Track Record<small>Learn Etihad Rail</small></div></div>
+    <div class="spacer"></div>
+    <div class="pill" title="Day streak"><span class="ic">🔥</span>${S.streak}</div>
+    <div class="pill" title="Total XP"><span class="ic">⚡</span>${tot().xp}</div>
+    <button class="iconbtn" data-act="syncpanel" aria-label="Sync devices" title="Sync devices">${SY.code?"🔗":"📱"}</button>
+    <button class="iconbtn" data-act="sound" aria-label="Toggle sound">${S.sound?"🔊":"🔇"}</button>
+  </div></header>`;
+}
+
+/* =========================================================
+   HOME — the rail map
+   ========================================================= */
+function renderHome(quiet){
+  stopKeys(); L=null;
+  const keepY=window.scrollY;
+  const n=LESSONS.length, done=doneCount(), cur=unlockedIndex();
+  const W=340, gap=195, top=140, H=top+gap*(n-1)+175;
+  const offs=[0,70,95,55,-15,-80,-60];
+  const pts=LESSONS.map((l,i)=>({x:W/2+offs[i%offs.length],y:top+i*gap}));
+  const startPt={x:W/2-40,y:20}, endPt={x:W/2,y:H-30};
+  const all=[startPt,...pts,endPt];
+  const pathD=all.map((p,i)=>{ if(i===0) return `M${p.x},${p.y}`; const q=all[i-1]; const my=(q.y+p.y)/2; return `C${q.x},${my} ${p.x},${my} ${p.x},${p.y}`;}).join(" ");
+  const doneUpto=Math.min(cur,n-1)+1; // index in all[] reached
+  const doneD=all.slice(0,doneUpto+1).map((p,i,arr)=>{ if(i===0) return `M${p.x},${p.y}`; const q=arr[i-1]; const my=(q.y+p.y)/2; return `C${q.x},${my} ${p.x},${my} ${p.x},${p.y}`;}).join(" ");
+  const pct=Math.round(done/n*100);
+  const dyk=pick(pick(LESSONS).cards);
+  const hello = done===0?"Welcome aboard":done===n?"Line complete!":"Next stop awaits";
+
+  let nodes="";
+  LESSONS.forEach((l,i)=>{
+    const st=S.lessons[l.id]||{}; const state=st.done?"done":(i===cur?"current":"locked");
+    const left=(pts[i].x/W*100).toFixed(2), topPx=pts[i].y;
+    const stars=st.done?`<div class="stars">${[1,2,3].map(k=>`<span class="${k<=st.stars?"":"off"}">⭐</span>`).join("")}</div>`:"";
+    nodes+=`<div class="node" style="left:${left}%;top:${topPx}px;${cssC(l)}">
+      ${state==="current"?`<div class="bubble">${st.done?"REPLAY":"START"}</div>`:""}
+      <button class="stn ${state}" data-act="open" data-i="${i}" aria-label="Lesson ${i+1}: ${esc(l.title)} ${state==='locked'?'(locked)':''}">
+        ${state==="current"?'<span class="ring"></span>':""}${state==="locked"?"🔒":l.icon}
+      </button>
+      <div class="lbl">${i+1} · ${esc(l.title)}<small>${esc(l.theme)}</small></div>${stars}
+    </div>`;
+  });
+  const mascotPos = cur<n ? {x:pts[cur].x+ (pts[cur].x>W/2?-92:92), y:pts[cur].y-14} : {x:endPt.x+70,y:endPt.y-10};
+
+  app.innerHTML = topbar()+`
+  <main class="home">
+    <section>
+      <div class="hero">
+        <h1>${hello}${S.name?", "+esc(S.name.split(" ")[0]):""}</h1>
+        <p>Seven stations, seven themes. Ride the line from Etihad Rail's founding to its high-speed future and collect a ticket stamp at every stop.</p>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="meta">${done} of ${n} stations complete · ${pct}%</div>
+        <svg class="dunes" width="220" height="90" viewBox="0 0 220 90"><path d="M0 90 Q50 30 110 60 T220 40 V90Z" fill="#F2A33A" opacity=".25"/><path d="M20 90 Q90 50 150 70 T220 64 V90Z" fill="#F2A33A" opacity=".35"/></svg>
+      </div>
+      <div class="mapwrap" style="height:${H}px">
+        <svg class="mapsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+          <path d="${pathD}" stroke="#E6DCCB" stroke-width="22" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          <path d="${pathD}" stroke="#CDBFA8" stroke-width="22" fill="none" stroke-dasharray="4 12" vector-effect="non-scaling-stroke"/>
+          <path d="${pathD}" stroke="#9C8E77" stroke-width="3" fill="none" vector-effect="non-scaling-stroke" opacity=".6"/>
+          ${done>0||cur>0?`<path d="${doneD}" stroke="#0E8C8A" stroke-width="8" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`:""}
+        </svg>
+        <div class="terminus" style="left:${startPt.x/W*100}%;top:${startPt.y}px">🚉<br>Depot</div>
+        ${nodes}
+        <div class="terminus" style="left:${endPt.x/W*100}%;top:${endPt.y}px">${done===n?"🏆":"🏁"}<br>${done===n?"Navigator":"Terminus"}</div>
+        <div class="mascot" style="left:${mascotPos.x/W*100}%;top:${mascotPos.y}px">${MASCOT(54)}</div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="card">
+        <h3>🎟️ Ticket wallet</h3>
+        <div class="wallet">${LESSONS.map((l,i)=>{const d=S.lessons[l.id]&&S.lessons[l.id].done;return `<div class="stamp ${d?"got":""}" style="${cssC(l)}" data-n="${i+1}" title="${esc(l.title)}">${d?l.icon:i+1}</div>`;}).join("")}
+          <div class="stamp ${done===n?"got":""}" style="--c:#F2A33A;--cd:#C47E1A" data-n="★" title="Navigator">${done===n?"🏆":"★"}</div></div>
+      </div>
+      <div class="card"><div class="stats">
+        <div class="stat"><b>${tot().xp}</b><span>Total XP</span></div>
+        <div class="stat"><b>${S.streak}🔥</b><span>Day streak</span></div>
+        <div class="stat"><b>${tot().answered?Math.round(tot().correct/tot().answered*100):0}%</b><span>Accuracy</span></div>
+        <div class="stat"><b>${LESSONS.reduce((a,l)=>a+((S.lessons[l.id]||{}).stars||0),0)}/21</b><span>Stars</span></div>
+      </div>
+      <div style="display:grid;gap:12px;margin-top:14px">
+        <button class="btn amber block" data-act="practice" ${done?"":"disabled"}>⚡ Practice run</button>
+        ${done===n?`<button class="btn green block" data-act="cert">🏆 Your certificate</button>`:""}
+      </div>
+      ${done?"":`<p style="margin:10px 0 0;font-size:13px;color:var(--muted)">Practice runs unlock after your first station.</p>`}
+      </div>
+      ${syncCard()}
+      <div class="card dyk"><h3>💡 Did you know?</h3><p><b>${esc(dyk.h)}.</b> ${esc(dyk.p)}</p></div>
+      <div style="text-align:center"><button class="linkbtn" data-act="reset">Reset progress</button></div>
+    </aside>
+  </main>
+  <div class="foot-note">Built from public sources as of December 2026. Fares, dates and targets change, so check etihadrail.ae for the latest. An internal learning tool with no affiliation to Etihad Rail.</div>`;
+  window.scrollTo(0,quiet?keepY:0); drawQR();
+}
+
+/* =========================================================
+   LESSON PLAYER
+   ========================================================= */
+let L=null;
+function startLesson(idx, practice=false){
+  let lesson;
+  if(practice){
+    const pool=[]; LESSONS.forEach(l=>{ if(S.lessons[l.id]&&S.lessons[l.id].done) l.qs.forEach(q=>pool.push(Object.assign({_from:l.title},q))); });
+    lesson={id:"practice",title:"Practice run",theme:"Mixed review",icon:"⚡",c:"#C47E1A",cd:"#94600F",cards:[],qs:shuffle(pool).slice(0,8)};
+  } else lesson=LESSONS[idx];
+  L={lesson,idx,practice,phase:practice?"quiz":"intro",card:0,queue:lesson.qs.map((_,i)=>i),done:0,total:lesson.qs.length,
+     hearts:practice?Infinity:5,combo:0,bestCombo:0,xp:0,firstTry:0,seen:new Set(),view:null,checked:false,start:Date.now()};
+  renderLesson(); startKeys();
+}
+function lessonHead(){
+  const l=L.lesson; const pct = L.phase==="quiz"? (L.done/L.total*100) : (L.phase==="cards"? (L.card/(l.cards.length)*12):0);
+  return `<div class="lhead">
+    <button class="x" data-act="quit" aria-label="Leave lesson">✕</button>
+    <div class="prog"><i style="width:${pct}%"></i></div>
+    ${L.combo>=3?`<div class="combo">🔥×${L.combo}</div>`:""}
+    ${L.practice?"":`<div class="hearts" aria-label="${L.hearts} hearts left">❤️ ${L.hearts}</div>`}
+  </div>`;
+}
+function renderLesson(){
+  const l=L.lesson;
+  let body="", foot="";
+  if(L.phase==="intro"){
+    body=`<div class="intro"><div class="badge">${l.icon}</div>
+      <div class="kicker">Station ${L.idx+1} of ${LESSONS.length} · ${esc(l.theme)}</div>
+      <h1>${esc(l.title)}</h1><p>${esc(l.blurb)}</p>
+      <ul>${l.goals.map(g=>`<li>🎯 ${esc(g)}</li>`).join("")}</ul></div>`;
+    foot=`<div class="foot"><div class="foot-in"><div class="spacer" style="flex:1;font-size:14px;color:var(--muted)">${l.cards.length} briefing cards · ${l.qs.length} challenges · ❤️ 5 hearts</div><button class="btn" data-act="next">Let's go</button></div></div>`;
+  } else if(L.phase==="cards"){
+    const c=l.cards[L.card];
+    body=`<div class="kicker">Station briefing ${L.card+1}/${l.cards.length}</div>
+      <div class="brief"><div class="big">${esc(c.big)}${c.label?`<small>${esc(c.label)}</small>`:""}</div><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></div>
+      <div class="dots">${l.cards.map((_,i)=>`<i class="${i===L.card?"on":""}"></i>`).join("")}</div>`;
+    foot=`<div class="foot"><div class="foot-in">${L.card>0?`<button class="btn ghost" data-act="prev">Back</button>`:""}<div style="flex:1"></div><button class="btn" data-act="next">${L.card<l.cards.length-1?"Next":"Start challenges"}</button></div></div>`;
+  } else {
+    const q=l.qs[L.queue[0]];
+    if(!L.view) buildView(q);
+    body=renderQuestion(q);
+    foot=L.checked?feedbackFoot(q):checkFoot(q);
+  }
+  app.innerHTML=`<div class="lesson" style="${cssC(l)}">${lessonHead()}<div class="lbody">${body}</div></div>${foot}`;
+}
+function buildView(q){
+  const v={sel:null};
+  if(q.t==="mc"||q.t==="blank"){ v.opts=shuffle(q.o.map((t,i)=>({t,ok:i===0}))); }
+  if(q.t==="order"){ v.pool=shuffleDiff(q.o.map((t,i)=>({t,i}))); v.picked=[]; }
+  if(q.t==="match"){ v.left=shuffle(q.p.map((p,i)=>({t:p[0],i}))); v.right=shuffleDiff(q.p.map((p,i)=>({t:p[1],i}))); v.matched=new Set(); v.selL=null; v.miss=0; v.bad=null; }
+  L.view=v; L.checked=false; L.result=null;
+}
+function renderQuestion(q){
+  const v=L.view, kick = L.practice?`Practice · ${esc(q._from||"")}`:({mc:"Choose the right answer",blank:"Fill the gap",tf:"True or false?",order:"Put in order",match:"Tap the pairs"}[q.t]);
+  let h=`<div class="kicker">${kick}</div>`;
+  if(q.t==="mc"){
+    h+=`<h2 class="qtext">${esc(q.q)}</h2><div class="opts ${v.opts.every(o=>o.t.length<34)?"two":""}">`+
+      v.opts.map((o,i)=>`<button class="opt ${optCls(o,i)}" data-act="sel" data-i="${i}" ${L.checked?"disabled":""}><span class="k">${i+1}</span>${esc(o.t)}</button>`).join("")+`</div>`;
+  } else if(q.t==="blank"){
+    const fill = v.sel!=null ? esc(v.opts[v.sel].t) : "&nbsp;";
+    h+=`<h2 class="qtext">${esc(q.q).replace("___",`<span class="blank">${fill}</span>`)}</h2><div class="opts two">`+
+      v.opts.map((o,i)=>`<button class="opt ${optCls(o,i)}" data-act="sel" data-i="${i}" ${L.checked?"disabled":""}><span class="k">${i+1}</span>${esc(o.t)}</button>`).join("")+`</div>`;
+  } else if(q.t==="tf"){
+    h+=`<h2 class="qtext">${esc(q.q)}</h2><div class="tf">`+
+      [["True","✅",true],["False","❌",false]].map(([lab,em,val],i)=>{
+        let cls=v.sel===i?"sel":""; if(L.checked){ if(val===q.a) cls="right"; else if(v.sel===i) cls="wrong"; }
+        return `<button class="opt ${cls}" data-act="sel" data-i="${i}" ${L.checked?"disabled":""}><span class="em">${em}</span>${lab}</button>`;}).join("")+`</div>`;
+  } else if(q.t==="order"){
+    h+=`<h2 class="qtext">${esc(q.q)}</h2><div class="answerrow">`+
+      (v.picked.length? v.picked.map((p,k)=>{ let cls=""; if(L.checked) cls = p.i===k?"right":"wrong";
+        return `<button class="chip ${cls}" data-act="unpick" data-k="${k}" ${L.checked?"disabled":""}><span class="n">${k+1}</span>${esc(p.t)}</button>`;}).join("") : `<div class="ph">Tap the items below in order ↓</div>`)+
+      `</div><div class="pool">`+ v.pool.map((p,k)=>`<button class="chip ${v.picked.includes(p)?"used":""}" data-act="pickord" data-k="${k}" ${L.checked?"disabled":""}>${esc(p.t)}</button>`).join("")+`</div>`;
+  } else if(q.t==="match"){
+    h+=`<h2 class="qtext">${esc(q.q)}</h2><div class="match"><div class="col">`+
+      v.left.map((p,k)=>`<button class="mt ${v.matched.has(p.i)?"ok":""} ${v.selL===k?"sel":""} ${v.bad&&v.bad.l===k?"bad":""}" data-act="ml" data-k="${k}" ${v.matched.has(p.i)?"disabled":""}>${esc(p.t)}</button>`).join("")+
+      `</div><div class="col">`+
+      v.right.map((p,k)=>`<button class="mt ${v.matched.has(p.i)?"ok":""} ${v.bad&&v.bad.r===k?"bad":""}" data-act="mr" data-k="${k}" ${v.matched.has(p.i)?"disabled":""}>${esc(p.t)}</button>`).join("")+`</div></div>`;
+  }
+  return h;
+}
+function optCls(o,i){ const v=L.view; if(!L.checked) return v.sel===i?"sel":""; if(o.ok) return "right"; if(v.sel===i) return "wrong"; return ""; }
+function canCheck(q){ const v=L.view; if(q.t==="order") return v.picked.length===q.o.length; if(q.t==="match") return false; return v.sel!=null; }
+function checkFoot(q){
+  if(q.t==="match") return `<div class="foot"><div class="foot-in"><div style="flex:1;color:var(--muted);font-size:14px">Tap a card on the left, then its partner on the right.</div><button class="btn ghost" data-act="skip">Skip</button></div></div>`;
+  return `<div class="foot"><div class="foot-in"><button class="btn ghost" data-act="skip">Skip</button><div style="flex:1"></div><button class="btn green" data-act="check" ${canCheck(q)?"":"disabled"}>Check</button></div></div>`;
+}
+function feedbackFoot(q){
+  const ok=L.result;
+  const answer = !ok && (q.t==="mc"||q.t==="blank") ? `<b>Answer:</b> ${esc(q.o[0])}. ` : (!ok && q.t==="tf" ? `<b>Answer:</b> ${q.a?"True":"False"}. ` : "");
+  const gain = ok? `<span style="float:right;color:var(--amber-d);font-weight:900">+${L.lastGain} XP</span>`:"";
+  return `<div class="foot ${ok?"ok":"no"}" role="status" aria-live="polite"><div class="foot-in">
+    <div class="fb"><div class="face">${ok?"🎉":"🧭"}</div><div><h4>${ok?pick(PRAISE):pick(OOPS)}${gain}</h4><p>${answer}${esc(q.e)}</p></div></div>
+    <button class="btn ${ok?"green":"coral"}" data-act="cont">Continue</button></div></div>`;
+}
+function evaluate(q){
+  const v=L.view;
+  if(q.t==="mc"||q.t==="blank") return v.opts[v.sel].ok;
+  if(q.t==="tf") return (v.sel===0)===q.a;
+  if(q.t==="order") return v.picked.every((p,k)=>p.i===k);
+  if(q.t==="match") return v.miss<=1;
+  return false;
+}
+function settle(ok, q){
+  const qi=L.queue[0], first=!L.seen.has(qi); L.seen.add(qi);
+  S.mine.answered++; L.checked=true; L.result=ok;
+  if(ok){
+    S.mine.correct++; L.done++; L.combo++; L.bestCombo=Math.max(L.bestCombo,L.combo);
+    if(first) L.firstTry++;
+    let g = L.practice?5:10; if(L.combo>=3) g+=5; L.lastGain=g; L.xp+=g; sfx.ok();
+  } else {
+    L.combo=0; if(!L.practice) L.hearts--; L.queue.push(qi); sfx.no();
+    if(q.t==="match"){ /* match mistakes: question re-queued but heart already deducted only once */ }
+  }
+  renderLesson();
+}
+function next(){
+  L.queue.shift(); L.view=null; L.checked=false;
+  if(!L.practice && L.hearts<=0) return renderFail();
+  if(L.queue.length===0) return finishLesson();
+  renderLesson();
+}
+function finishLesson(){
+  stopKeys();
+  const l=L.lesson; const secs=Math.round((Date.now()-L.start)/1000);
+  const acc=Math.round(L.firstTry/L.total*100);
+  let stars=0, bonus=0;
+  if(!L.practice){
+    stars = L.hearts>=5?3:L.hearts>=3?2:1;
+    bonus = 20+stars*5;
+    const prev=S.lessons[l.id]||{};
+    S.lessons[l.id]={done:true,stars:Math.max(prev.stars||0,stars),best:Math.max(prev.best||0,acc)};
+  } else bonus=10;
+  S.mine.xp+=L.xp+bonus; bumpStreak(); save();
+  sfx.win(); confetti();
+  const allDone = doneCount()===LESSONS.length && !L.practice;
+  app.innerHTML=`<div class="result" style="${cssC(l)}">
+    ${MASCOT(96)}
+    <h1>${L.practice?"Practice complete!":"Station complete!"}</h1>
+    <p class="sub">${L.practice?"Sharp memory. Keep the streak rolling.":`You've cleared <b>${esc(l.title)}</b> · ${esc(l.theme)}`}</p>
+    ${L.practice?"":`<div class="bigstars">${[1,2,3].map((k,i)=>`<span class="${k<=stars?"":"off"}" style="animation-delay:${.15+i*.18}s">⭐</span>`).join("")}</div>`}
+    <div class="rgrid">
+      <div class="rbox"><span>XP</span><b>⚡${L.xp+bonus}</b></div>
+      <div class="rbox"><span>First try</span><b>🎯${acc}%</b></div>
+      <div class="rbox"><span>Time</span><b>⏱${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")}</b></div>
+    </div>
+    ${L.practice?"":`<div class="ticket"><div class="l">${l.icon}</div><div class="r"><small>Ticket stamped · Station ${L.idx+1}</small><b>${esc(l.title)}</b><em>${esc(l.theme)} · best streak ${L.bestCombo}</em></div></div>`}
+    <div style="display:grid;gap:12px">
+      ${allDone?`<button class="btn green block" data-act="cert">🏆 Claim your certificate</button>`:""}
+      <button class="btn block" data-act="home">${!L.practice && L.idx<LESSONS.length-1 && !allDone?"Next station →":"Back to the map"}</button>
+      ${L.practice?`<button class="btn ghost block" data-act="practice">Another practice run</button>`:`<button class="btn ghost block" data-act="replay" data-i="${L.idx}">Replay for 3 stars</button>`}
+    </div></div>`;
+  window.scrollTo(0,0);
+}
+function renderFail(){
+  stopKeys(); save();
+  const l=L.lesson;
+  app.innerHTML=`<div class="result" style="${cssC(l)}">
+    <div style="font-size:72px">🛑</div>
+    <h1>Out of hearts</h1>
+    <p class="sub">The train's back at the depot. A quick refuel and you'll clear <b>${esc(l.title)}</b> next time. Tip: reread the briefing cards first.</p>
+    <div style="display:grid;gap:12px"><button class="btn coral block" data-act="replay" data-i="${L.idx}">Try again</button><button class="btn ghost block" data-act="home">Back to the map</button></div>
+  </div>`;
+}
+
+/* =========================================================
+   CERTIFICATE
+   ========================================================= */
+function renderCert(){
+  stopKeys();
+  const d=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+  const stars=LESSONS.reduce((a,l)=>a+((S.lessons[l.id]||{}).stars||0),0);
+  app.innerHTML=topbar()+`<div class="cert">
+    <div class="certinput"><input id="nm" placeholder="Type your name for the certificate" value="${esc(S.name)}" maxlength="48"><button class="btn" data-act="savename">Save</button></div>
+    <div class="certbox">
+      ${MASCOT(70)}
+      <div class="kicker" style="--c:var(--amber-d)">Track Record · Internal learning certificate</div>
+      <h1>Etihad Rail Navigator</h1>
+      <p>This certifies that</p>
+      <div class="nm">${esc(S.name)||"Your name here"}</div>
+      <p>has travelled all seven stations: origins, governance, the network, freight, passengers, partners and the road ahead.<br>
+      <b>${stars}/21 stars · ${tot().xp} XP</b> · ${d}</p>
+      <div style="display:flex;justify-content:center;gap:8px;font-size:26px;margin-top:10px">${LESSONS.map(l=>l.icon).join("")}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
+      <button class="btn ghost" data-act="home">Back to map</button>
+      <button class="btn amber" data-act="print">Print / save PDF</button>
+    </div></div>`;
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+app.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b||b.disabled) return;
+  const a=b.dataset.act;
+  if(a==="sound"){S.sound=!S.sound;save();b.textContent=S.sound?"🔊":"🔇";sfx.tap();return;}
+  if(a==="open"){const i=+b.dataset.i; if(i>unlockedIndex()){toast("🔒 Clear the previous station first");sfx.no();return;} sfx.tap(); startLesson(i); return;}
+  if(a==="replay"){startLesson(+b.dataset.i);return;}
+  if(a==="practice"){startLesson(null,true);return;}
+  if(a==="home"){renderHome();return;}
+  if(a==="cert"){renderCert();return;}
+  if(a==="print"){window.print();return;}
+  if(a==="savename"){S.name=($("#nm").value||"").trim();save();renderCert();toast("Name saved");return;}
+  if(a==="reset"){ if(confirmBox("Reset all progress, XP and stamps on this device?"+(SY.code?" Sync will be switched off here so the progress doesn't come straight back.":""))){resetAll();renderHome();toast("Progress reset");} return;}
+  if(a==="syncpanel"){ const c=document.getElementById("synccard"); if(c){ c.scrollIntoView({behavior:"smooth",block:"center"}); c.classList.add("flash"); setTimeout(()=>c.classList.remove("flash"),1200);} return;}
+  if(a==="sync-start"){ syncStart(); return;}
+  if(a==="sync-join"){ syncJoin(($("#syJoin")||{}).value); return;}
+  if(a==="sync-copy"){ try{navigator.clipboard.writeText(SY.code);toast("Code copied");}catch(e){toast(SY.code);} return;}
+  if(a==="sync-now"){ syncLocalKeys().forEach(k=>SY.dirty.add(k)); syncPull(); toast("Syncing…"); return;}
+  if(a==="sync-stop"){ syncStop(false); return;}
+  if(a==="sync-delete"){ syncStop(true); return;}
+  if(!L) return;
+  if(a==="quit"){ if(L.phase==="quiz"&&L.done>0&&!L.practice){ if(!quitArmed){quitArmed=true;toast("Tap ✕ again to leave. Progress in this station will be lost.");setTimeout(()=>quitArmed=false,2500);return;} } quitArmed=false; L=null; renderHome(); return;}
+  if(a==="next"){ sfx.tap(); if(L.phase==="intro"){L.phase="cards";L.card=0;} else if(L.phase==="cards"){ if(L.card<L.lesson.cards.length-1) L.card++; else {L.phase="quiz";} } renderLesson(); return;}
+  if(a==="prev"){ if(L.card>0)L.card--; renderLesson(); return;}
+  const q=L.lesson.qs[L.queue[0]];
+  if(a==="sel"){ if(L.checked) return; L.view.sel=+b.dataset.i; sfx.tap(); renderLesson(); return;}
+  if(a==="pickord"){ const p=L.view.pool[+b.dataset.k]; if(!L.view.picked.includes(p)){L.view.picked.push(p);sfx.tap();} renderLesson(); return;}
+  if(a==="unpick"){ L.view.picked.splice(+b.dataset.k,1); sfx.tap(); renderLesson(); return;}
+  if(a==="ml"){ L.view.selL=+b.dataset.k; L.view.bad=null; sfx.tap(); renderLesson(); return;}
+  if(a==="mr"){ const v=L.view; if(v.selL==null){toast("Pick a card on the left first");return;}
+    const lp=v.left[v.selL], rp=v.right[+b.dataset.k];
+    if(lp.i===rp.i){ v.matched.add(lp.i); v.selL=null; v.bad=null; sfx.ok();
+      if(v.matched.size===q.p.length){ settle(v.miss<=1,q); return; } }
+    else { v.miss++; v.bad={l:v.selL,r:+b.dataset.k}; sfx.no(); }
+    renderLesson(); return;}
+  if(a==="check"){ if(!canCheck(q)) return; settle(evaluate(q),q); return;}
+  if(a==="skip"){ settle(false,q); return;}
+  if(a==="cont"){ next(); return;}
+});
+let quitArmed=false;
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.id==="syJoin"){ e.preventDefault(); syncJoin(e.target.value); } });
+
+/* keyboard: 1-4 choose, Enter check/continue, Esc leave */
+function onKey(e){
+  if(!L||!document.querySelector(".lesson")) return;
+  if(e.key==="Enter"){ const c=document.querySelector('[data-act="cont"],[data-act="check"]:not([disabled]),[data-act="next"]'); if(c){e.preventDefault();c.click();} return;}
+  if(e.key==="Escape"){ const x=document.querySelector('[data-act="quit"]'); x&&x.click(); return;}
+  const n=parseInt(e.key,10);
+  if(n>=1&&n<=9&&L.phase==="quiz"&&!L.checked){ const q=L.lesson.qs[L.queue[0]];
+    if(q.t==="order"){ const btns=[...document.querySelectorAll('[data-act="pickord"]:not(.used)')]; btns[n-1]&&btns[n-1].click(); }
+    else { const btn=document.querySelector(`[data-act="sel"][data-i="${n-1}"]`); btn&&btn.click(); } }
+}
+function startKeys(){document.addEventListener("keydown",onKey);}
+function stopKeys(){document.removeEventListener("keydown",onKey);}
+
+/* =========================================================
+   CONFETTI
+   ========================================================= */
+function confetti(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv=$("#confetti"),ctx=cv.getContext("2d"); cv.width=innerWidth; cv.height=innerHeight;
+  const cols=["#0E8C8A","#F2A33A","#E5533D","#3BB26B","#6A4FB3","#1A6E93"];
+  const P=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,w:6+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3,vx:-1.5+Math.random()*3,r:Math.random()*6,vr:-.2+Math.random()*.4,c:pick(cols)}));
+  let f=0; (function loop(){ ctx.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
+    if(++f<170) requestAnimationFrame(loop); else ctx.clearRect(0,0,cv.width,cv.height); })();
+}
+window.addEventListener("resize",()=>{ if(!L && document.querySelector(".home")) renderHome(); });
+
+renderHome();
+(function joinFromLink(){
+  const u=new URL(location.href), c=u.searchParams.get("join"); if(!c) return;
+  u.searchParams.delete("join"); try{ history.replaceState(null,"",u.pathname+u.search+u.hash); }catch(e){}
+  if(SY.code===c.toUpperCase()){ toast("This device is already linked"); return; }
+  if(SY.code && !confirmBox("This device already syncs with "+SY.code+". Switch to "+c.toUpperCase()+"?")) return;
+  setTimeout(()=>syncJoin(c),300);
+})();
+</script>
+</body>
+</html>
