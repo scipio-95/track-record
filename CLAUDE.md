@@ -17,6 +17,15 @@ Bindings live in `wrangler.jsonc` (deploys overwrite anything added in the dashb
 - Keep the footer line making clear this is an internal learning tool with no affiliation to Etihad Rail,
   and keep the certificate labelled as an internal learning certificate.
 
+## Test out and jump ahead
+
+- `startTest(from,to)` runs a short quiz drawn from stations `from..to`: one station = 6 questions with
+  1 mistake allowed; several = 3 per station (2 when jumping 4+) with 2 mistakes allowed. Wrong answers
+  aren't re-queued. Passing marks the stations done with `tested:true` and 1 star (2 with no mistakes);
+  the full station is the only way to 3 stars.
+- Entry points: "Test out" on a station's intro, "Know station N already?" on the result screen, and tapping
+  any locked station on the map (`jumpSheet`), which tests every station between the current one and it.
+
 ## Sync (reused from Specula, scipio-95/markets-dashboard)
 
 - `functions/api/sync.js` (called by `src/worker.js`) is a near-copy of Specula's: codes are three words and a number, stored in a KV

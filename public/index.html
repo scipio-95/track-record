@@ -62,7 +62,7 @@ button{font-family:inherit;cursor:pointer}
 .stn:active{transform:translateY(4px)}
 .stn.done{background:var(--c);box-shadow:0 7px 0 var(--cd)}
 .stn.current{background:var(--c);box-shadow:0 7px 0 var(--cd);animation:pulse 2s infinite}
-.stn.locked{background:var(--locked);box-shadow:0 7px 0 var(--locked-d);color:#8e8576;cursor:not-allowed}
+.stn.locked{background:var(--locked);box-shadow:0 7px 0 var(--locked-d);color:#8e8576}
 @keyframes pulse{0%,100%{outline:0 solid rgba(14,140,138,.0)}50%{outline:8px solid rgba(242,163,58,.25)}}
 .stn .ring{position:absolute;inset:-9px;border-radius:50%;border:4px solid var(--c);opacity:.35}
 .lbl{background:#fff;border:2px solid var(--line);border-radius:12px;padding:5px 10px;font-size:13px;font-weight:900;text-align:center;line-height:1.2;box-shadow:0 3px 0 var(--line)}
@@ -222,6 +222,16 @@ button{font-family:inherit;cursor:pointer}
 .syerr{margin:10px 0 0;color:var(--coral-d);font-size:13.5px;font-weight:800}
 .card.flash{animation:flash 1.2s}
 @keyframes flash{30%{box-shadow:0 0 0 6px rgba(242,163,58,.45)}}
+.sheet-back{position:fixed;inset:0;z-index:80;background:rgba(20,50,74,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px;animation:fadein .2s}
+@media(min-width:700px){.sheet-back{align-items:center}}
+@keyframes fadein{from{opacity:0}}
+.sheet{background:var(--bg);border-radius:24px;padding:24px 22px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:440px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.08);animation:slideup .25s}
+.sheet h2{margin:6px 0 8px;font-size:24px;font-weight:900}
+.sheet p{margin:0 0 14px;color:#475566;font-size:16px;line-height:1.5}
+.sheet-ic{width:72px;height:72px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:34px;background:var(--amber);box-shadow:0 6px 0 var(--amber-d)}
+.sheet-facts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.sheet-facts span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:900;font-size:14px}
+.testhint{margin:16px auto 0!important;font-size:14.5px!important;color:var(--amber-d)!important}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:14px;font-weight:900;z-index:70;animation:slideup .25s}
 @media(max-width:480px){.brand{font-size:17px}.brand small{display:none}.pill{padding:6px 9px;font-size:14px}.topbar-in{gap:8px}}
@@ -658,7 +668,7 @@ function renderHome(quiet){
     const stars=st.done?`<div class="stars">${[1,2,3].map(k=>`<span class="${k<=st.stars?"":"off"}">⭐</span>`).join("")}</div>`:"";
     nodes+=`<div class="node" style="left:${left}%;top:${topPx}px;${cssC(l)}">
       ${state==="current"?`<div class="bubble">${st.done?"REPLAY":"START"}</div>`:""}
-      <button class="stn ${state}" data-act="open" data-i="${i}" aria-label="Lesson ${i+1}: ${esc(l.title)} ${state==='locked'?'(locked)':''}">
+      <button class="stn ${state}" data-act="open" data-i="${i}" aria-label="Lesson ${i+1}: ${esc(l.title)} ${state==='locked'?'(locked, tap to jump ahead with a test)':''}">
         ${state==="current"?'<span class="ring"></span>':""}${state==="locked"?"🔒":l.icon}
       </button>
       <div class="lbl">${i+1} · ${esc(l.title)}<small>${esc(l.theme)}</small></div>${stars}
@@ -673,7 +683,7 @@ function renderHome(quiet){
         <h1>${hello}${S.name?", "+esc(S.name.split(" ")[0]):""}</h1>
         <p>Seven stations, seven themes. Ride the line from Etihad Rail's founding to its high-speed future and collect a ticket stamp at every stop.</p>
         <div class="bar"><i style="width:${pct}%"></i></div>
-        <div class="meta">${done} of ${n} stations complete · ${pct}%</div>
+        <div class="meta">${done} of ${n} stations complete · ${pct}%</div>${done<n?`<div class="meta" style="margin-top:4px">⏩ Know some of this already? Tap a locked station to test your way there.</div>`:""}
         <svg class="dunes" width="220" height="90" viewBox="0 0 220 90"><path d="M0 90 Q50 30 110 60 T220 40 V90Z" fill="#F2A33A" opacity=".25"/><path d="M20 90 Q90 50 150 70 T220 64 V90Z" fill="#F2A33A" opacity=".35"/></svg>
       </div>
       <div class="mapwrap" style="height:${H}px">
@@ -720,6 +730,76 @@ function renderHome(quiet){
    LESSON PLAYER
    ========================================================= */
 let L=null;
+/* TEST OUT: skip stations you already know with a short quiz.
+   One station: 6 questions, 1 mistake allowed. Jumping several: 2-3 questions per station, 2 mistakes allowed.
+   Passing marks those stations done (1 star, or 2 with no mistakes); replay the full station for 3 stars. */
+function testPlan(from,to){
+  const ls=LESSONS.slice(from,to+1), n=ls.length;
+  const per = n===1 ? 6 : (n<=3 ? 3 : 2);
+  return {ls, n, per, total:per*n, hearts: n===1?2:3};
+}
+function startTest(from,to){
+  const t=testPlan(from,to);
+  const qs=t.ls.flatMap(l=>shuffle(l.qs).slice(0,t.per).map(q=>Object.assign({_from:l.title},q)));
+  const single=t.n===1, target=LESSONS[from];
+  const lesson={id:"test",title:single?"Test out: "+target.title:"Jump to station "+(to+2),
+    theme:single?target.theme:`Stations ${from+1}–${to+1}`,icon:"🎫",c:"#C47E1A",cd:"#94600F",cards:[],qs};
+  L={lesson,idx:from,practice:false,test:{from,to,allowed:t.hearts-1},phase:"quiz",card:0,queue:qs.map((_,i)=>i),done:0,total:qs.length,
+     hearts:t.hearts,combo:0,bestCombo:0,xp:0,firstTry:0,seen:new Set(),view:null,checked:false,start:Date.now()};
+  renderLesson(); startKeys();
+}
+function jumpSheet(target){ // target = index of the locked station the person tapped
+  const from=unlockedIndex(), to=target-1, t=testPlan(from,to), l=LESSONS[target];
+  const names=t.ls.map(x=>esc(x.title)).join(", ");
+  const sheet=document.createElement("div"); sheet.className="sheet-back"; sheet.dataset.act="sheet-close";
+  sheet.innerHTML=`<div class="sheet" style="${cssC(l)}" role="dialog" aria-modal="true" aria-label="Jump ahead">
+    <div class="sheet-ic">⏩</div>
+    <h2>Jump to station ${target+1}?</h2>
+    <p>Already know your stuff? Pass a quick test on <b>${names}</b> and skip straight to <b>${esc(l.title)}</b>.</p>
+    <div class="sheet-facts"><span>📝 ${t.total} questions</span><span>❤️ ${t.hearts-1} mistake${t.hearts-1>1?"s":""} allowed</span></div>
+    <div style="display:grid;gap:10px"><button class="btn amber block" data-act="jump-go" data-from="${from}" data-to="${to}">Start the test</button>
+    <button class="btn ghost block" data-act="sheet-close">Not now</button></div></div>`;
+  app.appendChild(sheet); sfx.tap();
+}
+function finishTest(){
+  stopKeys();
+  const {from,to}=L.test, l=L.lesson, mistakes=L.total-L.firstTry;
+  const acc=Math.round(L.firstTry/L.total*100), stars=mistakes===0?2:1;
+  const newly=[];
+  LESSONS.slice(from,to+1).forEach(x=>{ const prev=S.lessons[x.id]||{}; if(!prev.done) newly.push(x);
+    S.lessons[x.id]={done:true,stars:Math.max(prev.stars||0,stars),best:Math.max(prev.best||0,acc),tested:prev.done?prev.tested:true}; });
+  const bonus=15*newly.length; S.mine.xp+=L.xp+bonus; bumpStreak(); save();
+  sfx.win(); confetti();
+  const next=to+1<LESSONS.length?to+1:null, allDone=doneCount()===LESSONS.length;
+  app.innerHTML=`<div class="result" style="${cssC(l)}">
+    ${MASCOT(96)}
+    <h1>${newly.length>1?"Jumped ahead!":"Tested out!"}</h1>
+    <p class="sub">${newly.length?`You've skipped ${newly.length>1?newly.length+" stations":"<b>"+esc(newly[0].title)+"</b>"} with ${acc}% on the test.`:"You already had these stations, and you've proved it."}</p>
+    <div class="bigstars">${[1,2,3].map((k,i)=>`<span class="${k<=stars?"":"off"}" style="animation-delay:${.15+i*.18}s">⭐</span>`).join("")}</div>
+    <div class="rgrid">
+      <div class="rbox"><span>XP</span><b>⚡${L.xp+bonus}</b></div>
+      <div class="rbox"><span>Correct</span><b>🎯${acc}%</b></div>
+      <div class="rbox"><span>Stamps</span><b>🎟️${newly.length}</b></div>
+    </div>
+    <p class="sub" style="font-size:14px">Tested-out stations earn ${stars} star${stars>1?"s":""}. Play the full station any time for all three.</p>
+    <div style="display:grid;gap:12px">
+      ${allDone?`<button class="btn green block" data-act="cert">🏆 Claim your certificate</button>`:""}
+      ${next!=null&&!allDone?`<button class="btn block" data-act="open" data-i="${next}">Start station ${next+1}: ${esc(LESSONS[next].title)} →</button>`:""}
+      ${next!=null&&!allDone&&!(S.lessons[LESSONS[next].id]||{}).done?`<button class="btn ghost block" data-act="testout" data-i="${next}">⏩ Know it already? Test out of station ${next+1}</button>`:""}
+      <button class="btn ghost block" data-act="home">Back to the map</button>
+    </div></div>`;
+  window.scrollTo(0,0);
+}
+function renderTestFail(){
+  stopKeys(); save();
+  const {from}=L.test, l=LESSONS[from];
+  app.innerHTML=`<div class="result" style="${cssC(l)}">
+    <div style="font-size:72px">🚧</div>
+    <h1>Not this time</h1>
+    <p class="sub">You got ${L.firstTry} of ${L.seen.size} right before the mistakes ran out. The full station will get you there, and the briefing cards make it quick.</p>
+    <div style="display:grid;gap:12px"><button class="btn block" data-act="open" data-i="${from}">Start station ${from+1}: ${esc(l.title)}</button>
+    <button class="btn ghost block" data-act="home">Back to the map</button></div></div>`;
+}
 function startLesson(idx, practice=false){
   let lesson;
   if(practice){
@@ -731,7 +811,7 @@ function startLesson(idx, practice=false){
   renderLesson(); startKeys();
 }
 function lessonHead(){
-  const l=L.lesson; const pct = L.phase==="quiz"? (L.done/L.total*100) : (L.phase==="cards"? (L.card/(l.cards.length)*12):0);
+  const l=L.lesson; const pct = L.phase==="quiz"? ((L.test?L.seen.size:L.done)/L.total*100) : (L.phase==="cards"? (L.card/(l.cards.length)*12):0);
   return `<div class="lhead">
     <button class="x" data-act="quit" aria-label="Leave lesson">✕</button>
     <div class="prog"><i style="width:${pct}%"></i></div>
@@ -746,8 +826,9 @@ function renderLesson(){
     body=`<div class="intro"><div class="badge">${l.icon}</div>
       <div class="kicker">Station ${L.idx+1} of ${LESSONS.length} · ${esc(l.theme)}</div>
       <h1>${esc(l.title)}</h1><p>${esc(l.blurb)}</p>
-      <ul>${l.goals.map(g=>`<li>🎯 ${esc(g)}</li>`).join("")}</ul></div>`;
-    foot=`<div class="foot"><div class="foot-in"><div class="spacer" style="flex:1;font-size:14px;color:var(--muted)">${l.cards.length} briefing cards · ${l.qs.length} challenges · ❤️ 5 hearts</div><button class="btn" data-act="next">Let's go</button></div></div>`;
+      <ul>${l.goals.map(g=>`<li>🎯 ${esc(g)}</li>`).join("")}</ul>${(S.lessons[l.id]||{}).done?"":`<p class="testhint">Know this already? <b>Test out</b> with 6 quick questions and skip ahead.</p>`}</div>`;
+    const known=(S.lessons[l.id]||{}).done;
+    foot=`<div class="foot"><div class="foot-in"><div class="spacer" style="flex:1;font-size:14px;color:var(--muted)">${l.cards.length} briefing cards · ${l.qs.length} challenges · ❤️ 5 hearts</div>${known?"":`<button class="btn ghost" data-act="testout" data-i="${L.idx}">⏩ Test out</button>`}<button class="btn" data-act="next">Let's go</button></div></div>`;
   } else if(L.phase==="cards"){
     const c=l.cards[L.card];
     body=`<div class="kicker">Station briefing ${L.card+1}/${l.cards.length}</div>
@@ -770,7 +851,7 @@ function buildView(q){
   L.view=v; L.checked=false; L.result=null;
 }
 function renderQuestion(q){
-  const v=L.view, kick = L.practice?`Practice · ${esc(q._from||"")}`:({mc:"Choose the right answer",blank:"Fill the gap",tf:"True or false?",order:"Put in order",match:"Tap the pairs"}[q.t]);
+  const v=L.view, kick = L.test?`Test out · ${esc(q._from||"")} · ${L.hearts-1} mistake${L.hearts-1===1?"":"s"} left`:L.practice?`Practice · ${esc(q._from||"")}`:({mc:"Choose the right answer",blank:"Fill the gap",tf:"True or false?",order:"Put in order",match:"Tap the pairs"}[q.t]);
   let h=`<div class="kicker">${kick}</div>`;
   if(q.t==="mc"){
     h+=`<h2 class="qtext">${esc(q.q)}</h2><div class="opts ${v.opts.every(o=>o.t.length<34)?"two":""}">`+
@@ -827,18 +908,19 @@ function settle(ok, q){
     if(first) L.firstTry++;
     let g = L.practice?5:10; if(L.combo>=3) g+=5; L.lastGain=g; L.xp+=g; sfx.ok();
   } else {
-    L.combo=0; if(!L.practice) L.hearts--; L.queue.push(qi); sfx.no();
+    L.combo=0; if(!L.practice) L.hearts--; if(!L.test) L.queue.push(qi); sfx.no();
     if(q.t==="match"){ /* match mistakes: question re-queued but heart already deducted only once */ }
   }
   renderLesson();
 }
 function next(){
   L.queue.shift(); L.view=null; L.checked=false;
-  if(!L.practice && L.hearts<=0) return renderFail();
+  if(!L.practice && L.hearts<=0) return L.test?renderTestFail():renderFail();
   if(L.queue.length===0) return finishLesson();
   renderLesson();
 }
 function finishLesson(){
+  if(L.test) return finishTest();
   stopKeys();
   const l=L.lesson; const secs=Math.round((Date.now()-L.start)/1000);
   const acc=Math.round(L.firstTry/L.total*100);
@@ -866,6 +948,7 @@ function finishLesson(){
     <div style="display:grid;gap:12px">
       ${allDone?`<button class="btn green block" data-act="cert">🏆 Claim your certificate</button>`:""}
       <button class="btn block" data-act="home">${!L.practice && L.idx<LESSONS.length-1 && !allDone?"Next station →":"Back to the map"}</button>
+      ${!L.practice && !allDone && L.idx<LESSONS.length-1 && !(S.lessons[LESSONS[L.idx+1].id]||{}).done ? `<button class="btn ghost block" data-act="testout" data-i="${L.idx+1}">⏩ Know station ${L.idx+2} already? Test out</button>`:""}
       ${L.practice?`<button class="btn ghost block" data-act="practice">Another practice run</button>`:`<button class="btn ghost block" data-act="replay" data-i="${L.idx}">Replay for 3 stars</button>`}
     </div></div>`;
   window.scrollTo(0,0);
@@ -913,7 +996,10 @@ app.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]"); if(!b||b.disabled) return;
   const a=b.dataset.act;
   if(a==="sound"){S.sound=!S.sound;save();b.textContent=S.sound?"🔊":"🔇";sfx.tap();return;}
-  if(a==="open"){const i=+b.dataset.i; if(i>unlockedIndex()){toast("🔒 Clear the previous station first");sfx.no();return;} sfx.tap(); startLesson(i); return;}
+  if(a==="open"){const i=+b.dataset.i; if(i>unlockedIndex()){ jumpSheet(i); return;} sfx.tap(); startLesson(i); return;}
+  if(a==="testout"){ const i=+b.dataset.i; sfx.tap(); startTest(i,i); return;}
+  if(a==="jump-go"){ startTest(+b.dataset.from,+b.dataset.to); return;}
+  if(a==="sheet-close"){ if(e.target===b){ const sh=document.querySelector(".sheet-back"); sh&&sh.remove(); } return;}
   if(a==="replay"){startLesson(+b.dataset.i);return;}
   if(a==="practice"){startLesson(null,true);return;}
   if(a==="home"){renderHome();return;}
