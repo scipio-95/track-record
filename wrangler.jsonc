@@ -1,0 +1,12 @@
+{
+  "name": "track-record",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+  // KV binding for device sync goes here once we have the namespace ID:
+  // ,"kv_namespaces": [{ "binding": "SYNC", "id": "<track-record-sync namespace ID>" }]
+}

@@ -1,9 +1,10 @@
 # Track Record: notes for anyone (or any Claude) changing this repo
 
 Track Record is a Duolingo-style learning app that teaches colleagues about Etihad Rail in seven themed
-"stations". It is a single page (`public/index.html`) with one Cloudflare Pages Function
-(`functions/api/sync.js`). Pushes to `main` deploy automatically on Cloudflare Pages
-(build output directory `public`, no build command).
+"stations". It is a single page (`public/index.html`) served as static assets by a Cloudflare Worker
+(`wrangler.jsonc`, entry `src/worker.js`), which sends `/api/sync` to `functions/api/sync.js`.
+Pushes to `main` deploy automatically through Workers Builds to https://track-record.matt-wickens.workers.dev.
+Bindings live in `wrangler.jsonc` (deploys overwrite anything added in the dashboard).
 
 ## Content
 
@@ -18,7 +19,7 @@ Track Record is a Duolingo-style learning app that teaches colleagues about Etih
 
 ## Sync (reused from Specula, scipio-95/markets-dashboard)
 
-- `functions/api/sync.js` is a near-copy of Specula's: codes are three words and a number, stored in a KV
+- `functions/api/sync.js` (called by `src/worker.js`) is a near-copy of Specula's: codes are three words and a number, stored in a KV
   namespace bound as **`SYNC`**, key by key, newest wins on the server.
 - The client merges progress so nothing is lost when two devices both make progress:
   `tr_l_<lesson>` keeps the best result (done, max stars, max accuracy); `tr_xp_<device>` is owned by
