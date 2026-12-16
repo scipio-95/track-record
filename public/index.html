@@ -138,6 +138,7 @@ button{font-family:inherit;cursor:pointer}
 .chip.used{visibility:hidden}
 .chip.right{border-color:var(--green);background:#E9F8EF}
 .chip.wrong{border-color:var(--coral);background:#FDEDEA}
+.chip .should{flex:none;font-size:12px;font-weight:900;color:var(--coral-d);background:#fff;border:2px solid var(--coral);border-radius:8px;padding:2px 7px;white-space:nowrap}
 .pool{display:flex;flex-direction:column;gap:8px}
 /* match */
 .match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -277,7 +278,7 @@ const LESSONS = [
     {t:"mc", q:"What did the very first Etihad Rail trains carry?", o:["Granulated sulphur","Shipping containers","Construction aggregates","Passengers"], e:"Stage One moved granulated sulphur from Shah and Habshan to the port at Ruwais for export."},
     {t:"blank", q:"Stage One's anchor customer was ___ .", o:["ADNOC","DP World","Borouge","Aramex"], e:"ADNOC was the first customer, shipping sulphur from its gas fields to Ruwais."},
     {t:"tf", q:"Etihad Rail's founding mandate covers freight only.", a:false, e:"The mandate has always covered both freight and passenger services. Freight simply came first."},
-    {t:"order", q:"Put these milestones in order, earliest first.", o:["GCC states commission a regional rail study","Etihad Rail is founded","Stage One opens for sulphur freight","Network links all seven emirates","First paying passengers board"], e:"2004 study, 2009 founding, 2016 Stage One, 2023 national network, 2026 passengers."},
+    {t:"order", q:"Put these milestones in order, earliest first.", o:["GCC states commission a regional rail study","Etihad Rail is founded","Stage One opens for sulphur freight","Network links all seven emirates","First paying passengers board"], e:"2004: GCC rail study. 2009: Etihad Rail founded. 2016: Stage One sulphur freight. 2023: all seven emirates linked. 2026: first paying passengers."},
     {t:"mc", q:"How long was Stage One?", o:["264km","139km","605km","900km"], e:"264km, from Shah and Habshan to Ruwais."},
     {t:"match", q:"Match each line to its route.", p:[["Stage One","Shah & Habshan to Ruwais"],["Stage Two","Ghuwaifat to Fujairah"],["Hafeet Rail","Abu Dhabi to Sohar"],["High-speed phase one","Al Zahiyah to Al Jaddaf"]], e:"Four lines, four eras: sulphur freight, the national network, the Oman link and the high-speed future."}
   ]
@@ -360,7 +361,7 @@ const LESSONS = [
     {t:"mc", q:"Who operates Etihad Rail's passenger trains?", o:["Etihad Rail Mobility, a 50:50 JV with Keolis","Dubai RTA","Deutsche Bahn","Etihad Airways"], e:"Etihad Rail Mobility combines Etihad Rail's network with Keolis's operating know-how."},
     {t:"mc", q:"How many passenger trains are in the fleet?", o:["13","4","38","40"], e:"13 trains: nine from CAF and four from CRRC. 38 is the freight locomotive count."},
     {t:"blank", q:"Passenger trains run at up to ___ km/h.", o:["200","120","320","350"], e:"200km/h. 120 is freight speed, and 320/350 belong to the future high-speed line."},
-    {t:"order", q:"Put the passenger rollout in order.", o:["Abu Dhabi–Fujairah introductory service","Official launch with Dubai and Al Dhaid","Liwa and Madinat Zayed open","Al Sila, Al Dhannah and Al Mirfa open","Sharjah University City opens"], e:"30 June, 30 September, 30 November and 30 December 2026, then 30 March 2027."},
+    {t:"order", q:"Put the passenger rollout in order.", o:["Abu Dhabi–Fujairah introductory service","Official launch with Dubai and Al Dhaid","Liwa and Madinat Zayed open","Al Sila, Al Dhannah and Al Mirfa open","Sharjah University City opens"], e:"30 Jun 2026: Abu Dhabi–Fujairah. 30 Sep: official launch with Dubai and Al Dhaid. 30 Nov: Liwa and Madinat Zayed. 30 Dec: Al Sila, Al Dhannah and Al Mirfa. 30 Mar 2027: Sharjah University City."},
     {t:"tf", q:"Liwa and Madinat Zayed stations opened a month ahead of schedule.", a:true, e:"Sheikh Hamdan bin Zayed directed the earlier date so the stations would be ready for the Liwa festival season."},
     {t:"mc", q:"Where is Etihad Rail's Dubai station?", o:["Al Yalayis, near Jumeirah Golf Estates","Dubai Creek","Al Maktoum International Airport","Dubai Marina"], e:"Al Yalayis, linked by footbridge to the Metro Red Line. A second conventional Dubai station is planned at Meydan."},
     {t:"mc", q:"How many tickets were sold in the first 30 days after the official launch?", o:["120,000","12,000","1.2 million","50,000"], e:"120,000 tickets between 30 September and 30 October 2026."}
@@ -405,7 +406,7 @@ const LESSONS = [
     {t:"mc", q:"How long is Hafeet Rail?", o:["238km","900km","150km","2,186km"], e:"238km, from Sohar through Al Buraimi to Al Ain and onto the UAE network."},
     {t:"mc", q:"Where will the high-speed line stop in Dubai?", o:["Al Maktoum International Airport and Al Jaddaf","Al Yalayis and Meydan","Dubai Marina and Deira","Jebel Ali and Downtown"], e:"Two high-speed stops in Dubai. Al Yalayis and Meydan are on the conventional network."},
     {t:"mc", q:"What is the GCC Railway's target completion date?", o:["December 2030","December 2026","2040","2028"], e:"December 2030, linking all six GCC states."},
-    {t:"order", q:"Put these upcoming milestones in order.", o:["Last Al Dhafra stations open","Sharjah University City station opens","GCC Railway target date","Kalyon's high-speed completion target"], e:"December 2026, March 2027, December 2030, 2031."}
+    {t:"order", q:"Put these upcoming milestones in order.", o:["Last Al Dhafra stations open","Sharjah University City station opens","GCC Railway target date","Kalyon's high-speed completion target"], e:"Dec 2026: last Al Dhafra stations. Mar 2027: Sharjah University City. Dec 2030: GCC Railway target. 2031: Kalyon high-speed target."}
   ]
 }
 ];
@@ -877,7 +878,8 @@ function renderQuestion(q){
   } else if(q.t==="order"){
     h+=`<h2 class="qtext">${esc(q.q)}</h2><div class="answerrow">`+
       (v.picked.length? v.picked.map((p,k)=>{ let cls=""; if(L.checked) cls = p.i===k?"right":"wrong";
-        return `<button class="chip ${cls}" data-act="unpick" data-k="${k}" ${L.checked?"disabled":""}><span class="n">${k+1}</span>${esc(p.t)}</button>`;}).join("") : `<div class="ph">Tap the items below in order ↓</div>`)+
+        const fix = L.checked&&p.i!==k ? `<span class="should">goes ${p.i+1}</span>` : "";
+        return `<button class="chip ${cls}" data-act="unpick" data-k="${k}" ${L.checked?"disabled":""}><span class="n">${k+1}</span><span style="flex:1">${esc(p.t)}</span>${fix}</button>`;}).join("") : `<div class="ph">Tap the items below in order ↓</div>`)+
       `</div><div class="pool">`+ v.pool.map((p,k)=>`<button class="chip ${v.picked.includes(p)?"used":""}" data-act="pickord" data-k="${k}" ${L.checked?"disabled":""}>${esc(p.t)}</button>`).join("")+`</div>`;
   } else if(q.t==="match"){
     h+=`<h2 class="qtext">${esc(q.q)}</h2><div class="match"><div class="col">`+
